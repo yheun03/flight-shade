@@ -562,9 +562,12 @@ function endSheetDrag(event) {
   if (delta > 45) setSheet(sheetState.value === 'expanded' ? 'open' : 'collapsed')
 }
 function expandForInput(event) {
+  const body = flightPanel.value?.querySelector('.flight-panel__body')
   if (
     isMobile.value &&
-    (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)
+    (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) &&
+    body &&
+    body.scrollHeight > body.clientHeight + 1
   )
     sheetState.value = 'expanded'
 }
