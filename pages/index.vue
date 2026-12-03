@@ -113,6 +113,7 @@ async function loadAirports() {
 
 const from = ref('ICN'),
   to = ref('KIX')
+// Keep prerendered HTML and hydration identical; loadFromUrl applies the current local time.
 const date = ref('2026-11-07'),
   time = ref('14:50')
 const hours = ref(1),
@@ -385,11 +386,13 @@ async function loadFromUrl() {
   loadingFlight.value = true
   try {
     language.value = languageFromPath(window.location.pathname)
+    const now = new Date()
+    const pad = (value) => String(value).padStart(2, '0')
     const params = readFlightParams(window.location.href) || {
       from: 'ICN',
       to: 'KIX',
-      date: '2026-11-07',
-      time: '14:50',
+      date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+      time: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
       duration: 85,
     }
     if (!findAirport(params.from) || !findAirport(params.to)) await loadAirports()
