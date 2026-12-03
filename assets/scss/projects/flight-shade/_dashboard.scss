@@ -1501,17 +1501,6 @@
   }
 }
 
-.language-select {
-  min-height: 44px;
-  max-width: 100px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  color: var(--text);
-  background: var(--surface);
-  font: inherit;
-  font-size: 14px;
-}
 .header__nav {
   gap: 8px;
   > button {
@@ -1575,10 +1564,6 @@
 .seat-card__actions > button {
   min-height: 44px;
 }
-.language-select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
 .flight-map button:focus-visible,
 .flight-timeline button:focus-visible {
   outline-color: var(--accent);
@@ -1586,10 +1571,6 @@
 @media (max-width: 960px) {
   .header {
     padding-inline: 16px;
-  }
-  .language-select {
-    width: 82px;
-    font-size: 12px;
   }
   .seat-card__actions > button {
     min-height: 44px;
@@ -1606,9 +1587,6 @@
         height: 21px;
       }
     }
-  }
-  .language-select {
-    width: 76px;
   }
 }
 
@@ -1633,8 +1611,7 @@
 }
 .seat-card__actions > button,
 .field__control > select,
-.duration-input > span,
-.language-select {
+.duration-input > span {
   font-size: var(--font-size-ui);
 }
 @media (max-width: 960px) and (max-height: 650px) {
@@ -1741,4 +1718,27 @@
 
 .seat-card:has(.seat-card__notice) .seat-card__stats {
   display: none;
+}
+
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-ui);
+  > button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    font-weight: 400;
+    &[aria-pressed='true'] {
+      color: var(--text-heading);
+      font-weight: 760;
+    }
+    &:hover {
+      color: var(--accent);
+    }
+  }
 }

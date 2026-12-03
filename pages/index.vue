@@ -427,8 +427,9 @@ async function loadFromUrl() {
     }
   }
 }
-function changeLanguage(event) {
-  language.value = event.target.value
+function changeLanguage(nextLanguage) {
+  if (language.value === nextLanguage) return
+  language.value = nextLanguage
   const url = new URL(currentShareUrl())
   window.history.pushState({}, '', url.href)
   syncDocument()
@@ -605,15 +606,27 @@ watch(language, () => {
       ><span class="wordmark__dot">.</span></a
     >
     <nav class="header__nav" :aria-label="t('navigation')">
-      <select
-        v-model="language"
-        class="language-select"
-        :aria-label="t('language')"
-        @change="changeLanguage"
-      >
-        <option value="ko" lang="ko">한국어</option>
-        <option value="en" lang="en">English</option>
-      </select>
+      <div class="language-switch" role="group" :aria-label="t('language')">
+        <button
+          type="button"
+          lang="ko"
+          aria-label="한국어"
+          :aria-pressed="language === 'ko'"
+          @click="changeLanguage('ko')"
+        >
+          KR
+        </button>
+        <span aria-hidden="true">/</span>
+        <button
+          type="button"
+          lang="en"
+          aria-label="English"
+          :aria-pressed="language === 'en'"
+          @click="changeLanguage('en')"
+        >
+          EN
+        </button>
+      </div>
       <button
         type="button"
         :aria-label="t('help')"
