@@ -35,6 +35,12 @@ function fitRoute() {
     maxZoom: 7,
     animate: false,
   })
+  // Keep the viewport within the tile world's latitude range after applying card padding.
+  const longitude = map.getCenter().lng
+  map.panInsideBounds(
+    L.latLngBounds([-85.05112878, longitude - 360], [85.05112878, longitude + 360]),
+    { animate: false },
+  )
 }
 function visibleLongitude(longitude, reference) {
   return longitude + Math.round((reference - longitude) / 360) * 360
