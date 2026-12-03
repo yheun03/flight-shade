@@ -32,13 +32,17 @@ export function pageMetadata(language, siteUrl = '') {
               'Sunrise and sunset along the flight path',
               'Airport local time and daylight saving time',
               'Shareable flight URLs',
+              'Downloadable PNG seat recommendation cards',
+              'Image file sharing on supported devices',
             ]
           : [
-              '왼쪽·오른쪽 창가 추천',
-              '그늘·햇빛 선호 선택',
-              '비행 중 일출·일몰 위치',
+              '왼쪽, 오른쪽 창가 추천',
+              '그늘, 햇빛 선호 선택',
+              '비행 중 일출, 일몰 위치',
               '공항 현지 시간과 서머타임 반영',
               '항공편 URL 공유',
+              '좌석 추천 PNG 이미지 저장',
+              '지원 기기에서 이미지 파일 공유',
             ],
     },
   }

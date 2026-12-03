@@ -2,6 +2,21 @@
   "name": "flight-shade",
   "version": "1.0.0",
   "private": true,
+  "description": "비행 경로와 출발 일시로 창가 좌석을 추천하고 결과를 링크와 PNG 이미지로 공유하는 Vue 3 웹 앱",
+  "homepage": "https://yheun03.github.io/flight-shade/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yheun03/flight-shade.git"
+  },
+  "keywords": [
+    "flight",
+    "window-seat",
+    "sunrise",
+    "sunset",
+    "vue3",
+    "leaflet",
+    "suncalc"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
