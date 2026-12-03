@@ -47,7 +47,7 @@ function choose(airport, confirmed = false) {
   emit('select', airport)
   if (confirmed) emit('confirm')
   open.value = false
-  input.value?.blur()
+  // Keep focus in the combobox so Tab continues to the next field.
 }
 function focus() {
   pendingConfirm = false
@@ -149,6 +149,7 @@ watch(
           :value="open ? query : modelValue"
           role="combobox"
           autocomplete="off"
+          enterkeyhint="done"
           :aria-expanded="open"
           :aria-controls="open ? `${id}-list` : undefined"
           :aria-activedescendant="
@@ -193,7 +194,8 @@ watch(
         role="option"
         :aria-selected="activeIndex === index"
         :class="{ 'is-active': activeIndex === index }"
-        @mousedown.prevent="choose(airport)"
+        @mousedown.prevent
+        @click="choose(airport)"
       >
         <b class="mono">{{ airport.code }}</b>
         <span

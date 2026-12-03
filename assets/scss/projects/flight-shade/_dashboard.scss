@@ -1496,7 +1496,7 @@
       background: var(--accent-soft);
     }
     &:focus-visible {
-      outline-color: var(--accent-soft);
+      outline-color: var(--accent);
     }
   }
 }
@@ -1581,7 +1581,7 @@
 }
 .flight-map button:focus-visible,
 .flight-timeline button:focus-visible {
-  outline-color: var(--accent-soft);
+  outline-color: var(--accent);
 }
 @media (max-width: 960px) {
   .header {
@@ -1643,5 +1643,28 @@
     p {
       display: none;
     }
+  }
+}
+
+.airport-field__control:has(input[aria-invalid='true']),
+.field__control:has([aria-invalid='true']),
+.duration-input:has([aria-invalid='true']) {
+  border-color: var(--signal);
+}
+.flight-form__swap {
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 960px) {
+  .flight-form__swap {
+    right: calc(50% - 22px);
+    top: 40px;
+  }
+}
+@media (prefers-contrast: more) {
+  .field__control,
+  .airport-field__control,
+  .duration-input {
+    border-color: var(--text-secondary);
   }
 }

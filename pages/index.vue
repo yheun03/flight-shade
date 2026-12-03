@@ -309,7 +309,12 @@ function syncDocument() {
   updatePageMetadata(language.value, import.meta.env.VITE_SITE_URL || '', title)
   sharedUrl.value = currentShareUrl()
 }
-function applyFlight({ closeSheet = false, push = false, showErrors = true } = {}) {
+function applyFlight({
+  closeSheet = false,
+  push = false,
+  showErrors = true,
+  focusErrors = false,
+} = {}) {
   clearTimeout(applyTimer)
   try {
     const origin = findAirport(from.value),
@@ -367,9 +372,11 @@ function applyFlight({ closeSheet = false, push = false, showErrors = true } = {
   } catch (cause) {
     if (showErrors) {
       errorKey.value = cause.code || 'invalidFlight'
-      nextTick(() =>
-        flightPanel.value?.querySelector('.form-error')?.scrollIntoView({ block: 'nearest' }),
-      )
+      nextTick(() => {
+        const message = flightPanel.value?.querySelector('#flight-error')
+        message?.scrollIntoView({ block: 'nearest' })
+        if (focusErrors) message?.focus({ preventScroll: true })
+      })
     }
     return false
   }
@@ -618,7 +625,7 @@ watch(language, () => {
   </header>
 
   <main class="dashboard">
-    <div class="dashboard__intro">
+    <div class="dashboard__intro" :inert="sheetOpen">
       <h1>{{ t('appHeading') }}</h1>
       <p>{{ t('introSummary') }}</p>
     </div>
@@ -693,7 +700,7 @@ watch(language, () => {
           <form
             id="flight-form"
             class="flight-form"
-            @submit.prevent="applyFlight({ closeSheet: isMobile, push: true })"
+            @submit.prevent="applyFlight({ closeSheet: isMobile, push: true, focusErrors: true })"
             @change="applyFlight()"
             :aria-describedby="error ? 'flight-error' : undefined"
           >
@@ -826,7 +833,9 @@ watch(language, () => {
               {{ t('airportLoadFailed') }}
               <button type="button" @click="loadAirports">{{ t('retry') }}</button>
             </p>
-            <p v-if="error" id="flight-error" class="form-error" role="alert">{{ error }}</p>
+            <p v-if="error" id="flight-error" class="form-error" role="alert" tabindex="-1">
+              {{ error }}
+            </p>
           </form>
           <details id="flight-guide" class="flight-guide">
             <summary>{{ t('guideTitle') }}</summary>
@@ -957,7 +966,7 @@ watch(language, () => {
               </button>
             </div>
           </article>
-          <div class="flight-view__live">
+          <div id="flight-current-position" class="flight-view__live">
             <component :is="snapshot.side === 'night' ? Moon : Sun" :size="14" /><span>{{
               sunSideLabel
             }}</span
@@ -973,6 +982,7 @@ watch(language, () => {
             <button
               type="button"
               class="flight-timeline__play"
+              :aria-pressed="playing"
               :aria-label="t(playing ? 'pause' : 'play')"
               @click="togglePlaying"
             >
@@ -1008,6 +1018,7 @@ watch(language, () => {
                 step="0.001"
                 :aria-label="t('progress')"
                 :aria-valuetext="t('progressText', { minutes: elapsed, position: sunSideText })"
+                :aria-describedby="'flight-current-position'"
                 @input="stopPlaying"
               />
             </div>
