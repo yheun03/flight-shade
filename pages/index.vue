@@ -119,6 +119,7 @@ const date = ref('2026-11-07'),
 const hours = ref(1),
   minutes = ref(25),
   preference = ref('shade')
+const departureZone = computed(() => findAirport(from.value)?.tz || '')
 const errorKey = ref('')
 const error = computed(() => (errorKey.value ? t(errorKey.value) : ''))
 const toastKey = ref('')
@@ -705,6 +706,7 @@ watch(language, () => {
             :aria-describedby="error ? 'flight-error' : undefined"
           >
             <h2>{{ t('routeSettings') }}</h2>
+            <p class="flight-form__hint">{{ t('autoApplyHint') }}</p>
             <div class="flight-form__airports">
               <FlightShadeAirportInput
                 id="from-airport"
@@ -758,7 +760,12 @@ watch(language, () => {
                     required
                     :aria-invalid="['invalidDate', 'skippedTime'].includes(errorKey)"
                     :aria-describedby="
-                      ['invalidDate', 'skippedTime'].includes(errorKey) ? 'flight-error' : undefined
+                      [
+                        'departure-zone',
+                        ['invalidDate', 'skippedTime'].includes(errorKey) && 'flight-error',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')
                     "
                   />
                 </div>
@@ -773,12 +780,20 @@ watch(language, () => {
                     required
                     :aria-invalid="['invalidDate', 'skippedTime'].includes(errorKey)"
                     :aria-describedby="
-                      ['invalidDate', 'skippedTime'].includes(errorKey) ? 'flight-error' : undefined
+                      [
+                        'departure-zone',
+                        ['invalidDate', 'skippedTime'].includes(errorKey) && 'flight-error',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')
                     "
                   />
                 </div>
               </div>
             </div>
+            <p id="departure-zone" class="flight-form__hint">
+              {{ t('localTimeHint', { zone: departureZone }) }}
+            </p>
             <div class="field flight-form__duration">
               <label for="duration-hours" class="field-label">{{ t('duration') }}</label>
               <div class="duration-input">
@@ -792,9 +807,12 @@ watch(language, () => {
                   :aria-label="t('durationHours')"
                   :aria-invalid="['invalidDuration', 'invalidMinutes'].includes(errorKey)"
                   :aria-describedby="
-                    ['invalidDuration', 'invalidMinutes'].includes(errorKey)
-                      ? 'flight-error'
-                      : undefined
+                    [
+                      'duration-hint',
+                      ['invalidDuration', 'invalidMinutes'].includes(errorKey) && 'flight-error',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')
                   "
                 /><span>{{ t('hours') }}</span
                 ><input
@@ -807,13 +825,17 @@ watch(language, () => {
                   :aria-label="t('durationMinutes')"
                   :aria-invalid="['invalidDuration', 'invalidMinutes'].includes(errorKey)"
                   :aria-describedby="
-                    ['invalidDuration', 'invalidMinutes'].includes(errorKey)
-                      ? 'flight-error'
-                      : undefined
+                    [
+                      'duration-hint',
+                      ['invalidDuration', 'invalidMinutes'].includes(errorKey) && 'flight-error',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')
                   "
                 /><span>{{ t('minutes') }}</span>
               </div>
             </div>
+            <p id="duration-hint" class="flight-form__hint">{{ t('durationHint') }}</p>
             <div class="field flight-form__preference">
               <label for="seat-preference" class="field-label">{{ t('preference') }}</label>
               <div class="field__control">
@@ -853,13 +875,9 @@ watch(language, () => {
             </p>
           </details>
         </div>
-        <div
-          v-if="isMobile"
-          class="flight-panel__footer"
-          :inert="isMobile && sheetState === 'collapsed'"
-        >
+        <div class="flight-panel__footer" :inert="isMobile && sheetState === 'collapsed'">
           <button class="primary-button flight-form__submit" type="submit" form="flight-form">
-            {{ t('viewResults') }}<ArrowRight :size="18" />
+            {{ t('viewResults') }}
           </button>
         </div>
       </aside>
@@ -894,7 +912,14 @@ watch(language, () => {
             aria-atomic="true"
           >
             <div class="seat-card__recommendation">
+              <p v-if="error" class="seat-card__notice" role="status">
+                {{ t('previousResultHint') }}
+              </p>
+              <p v-else class="seat-card__label">{{ t('recommendedSeat') }}</p>
               <h2><component :is="recommendedIcon" :size="33" />{{ recommendedTitle }}</h2>
+              <p v-if="!error && recommendedSide !== 'none'" class="seat-card__direction">
+                {{ t('seatDirectionHint') }}
+              </p>
               <div v-if="sunEvents.length" class="seat-card__events">
                 <button
                   v-for="event in sunEvents"

@@ -43,7 +43,8 @@
     right: 18px;
     bottom: 22px;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: center;
     border: 1px solid var(--border);
     border-radius: var(--radius-control);
     background: var(--surface);
@@ -58,9 +59,9 @@
       }
     }
     > span {
-      width: 20px;
-      margin: 1px auto;
-      border-top: 1px solid var(--border);
+      height: 20px;
+      margin: 0 4px;
+      border-left: 1px solid var(--border);
     }
   }
   &__error {
