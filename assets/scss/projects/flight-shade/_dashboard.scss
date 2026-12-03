@@ -1635,16 +1635,7 @@
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-.seat-card__label {
-  margin-bottom: 8px;
-  color: var(--text-secondary);
-  font-size: var(--font-size-ui);
-}
-.seat-card__direction {
-  margin-top: 6px;
-  color: var(--text-secondary);
-  font-size: var(--font-size-meta);
-}
+
 .seat-card__notice {
   margin-bottom: 8px;
   color: var(--sun);
@@ -1673,10 +1664,6 @@
 @media (max-width: 960px) {
   .flight-form > .flight-form__hint:first-of-type {
     margin: 0 0 16px;
-  }
-  .seat-card__label {
-    font-size: var(--font-size-meta);
-    margin-bottom: 4px;
   }
 }
 @media (max-width: 365px) {

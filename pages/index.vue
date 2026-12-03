@@ -21,6 +21,7 @@ import {
   ChevronUp,
   Clock3,
   Copy,
+  Download,
   CircleHelp,
   CircleOff,
   Link,
@@ -50,6 +51,7 @@ import {
   sunAt,
   FLIGHT_PREFERENCES,
 } from '~/utils/flight.js'
+import { createShareImage } from '~/utils/share-image.js'
 import { updatePageMetadata } from '~/utils/metadata.js'
 
 const FlightShadeMap = defineAsyncComponent(
@@ -131,6 +133,16 @@ const guideDialog = ref(null),
   shareDialog = ref(null)
 const sharedUrl = ref(''),
   shareSupported = ref(false)
+const shareImageUrl = ref(''),
+  shareImageLoading = ref(false),
+  shareImageError = ref(false),
+  sharingImage = ref(false)
+const boardingPass = ref(null)
+let shareImageFile,
+  shareImageVersion = 0
+const shareImageName = computed(
+  () => `flight-shade-${flight.value.from.code}-${flight.value.to.code}-${flight.value.date}.png`,
+)
 const isMobile = ref(false),
   sheetState = ref('open'),
   sheetDrag = ref(0),
@@ -435,9 +447,52 @@ function changeLanguage(nextLanguage) {
   window.history.pushState({}, '', url.href)
   syncDocument()
 }
-function openShare() {
+async function openShare() {
   sharedUrl.value = currentShareUrl()
-  shareDialog.value.showModal()
+  if (!shareDialog.value.open) shareDialog.value.showModal()
+  const version = ++shareImageVersion
+  shareImageLoading.value = true
+  shareImageError.value = false
+  shareSupported.value = false
+  shareImageFile = undefined
+  if (shareImageUrl.value) URL.revokeObjectURL(shareImageUrl.value)
+  shareImageUrl.value = ''
+  try {
+    await nextTick()
+    const style = getComputedStyle(document.documentElement)
+    const blob = await createShareImage({
+      from: flight.value.from.code,
+      to: flight.value.to.code,
+      fromCity: city(flight.value.from),
+      toCity: city(flight.value.to),
+      seat: recommendedTitle.value,
+      departure: `${flight.value.date} / ${flight.value.time}`,
+      duration: durationText(flight.value.duration),
+      events: sunEvents.value.map((event) => `${event.label}  ${event.time}`),
+      icons: {
+        plane: boardingPass.value.querySelector('.boarding-pass__route > svg'),
+        seat: boardingPass.value.querySelector('.boarding-pass__seat svg'),
+      },
+      colors: {
+        accent: style.getPropertyValue('--accent'),
+        footer: style.getPropertyValue('--accent-hover'),
+      },
+      fonts: {
+        body: style.fontFamily,
+        mono: getComputedStyle(boardingPass.value.querySelector('.mono')).fontFamily,
+      },
+    })
+    if (version !== shareImageVersion) return
+    shareImageFile = new File([blob], shareImageName.value, { type: 'image/png' })
+    shareImageUrl.value = URL.createObjectURL(blob)
+    shareSupported.value =
+      typeof navigator.share === 'function' &&
+      navigator.canShare?.({ files: [shareImageFile] }) === true
+  } catch {
+    if (version === shareImageVersion) shareImageError.value = true
+  } finally {
+    if (version === shareImageVersion) shareImageLoading.value = false
+  }
 }
 async function copyLink() {
   try {
@@ -445,19 +500,20 @@ async function copyLink() {
     notify('copied')
   } catch {
     sharedUrl.value = currentShareUrl()
-    if (!shareDialog.value.open) shareDialog.value.showModal()
+    if (!shareDialog.value.open) await openShare()
     notify('copyManually')
   }
 }
 async function nativeShare() {
+  if (!shareImageFile || sharingImage.value) return
+  sharingImage.value = true
   try {
-    await navigator.share({
-      title: `Flight Shade · ${recommendedTitle.value}`,
-      text: `${flight.value.from.code} → ${flight.value.to.code} · ${recommendedTitle.value}`,
-      url: currentShareUrl(),
-    })
+    // The PNG is prepared before this click to preserve the browser's user activation.
+    await navigator.share({ files: [shareImageFile] })
   } catch (cause) {
-    if (cause.name !== 'AbortError') notify('copyManually')
+    if (cause.name !== 'AbortError') notify('imageShareFailed')
+  } finally {
+    sharingImage.value = false
   }
 }
 function onVisibility() {
@@ -555,7 +611,6 @@ onMounted(async () => {
   mobileMedia = window.matchMedia('(max-width: 960px)')
   isMobile.value = mobileMedia.matches
   updateViewport()
-  shareSupported.value = typeof navigator.share === 'function'
   window.addEventListener('popstate', loadFromUrl)
   document.addEventListener('visibilitychange', onVisibility)
   mobileMedia.addEventListener('change', updateViewport)
@@ -572,6 +627,8 @@ onMounted(async () => {
 })
 onUnmounted(() => {
   ready = false
+  shareImageVersion++
+  if (shareImageUrl.value) URL.revokeObjectURL(shareImageUrl.value)
   restoreVersion++
   stopPlaying()
   clearTimeout(toastTimer)
@@ -587,6 +644,9 @@ onUnmounted(() => {
   document.documentElement.style.removeProperty('--app-height')
 })
 watch([date, time, hours, minutes, preference], scheduleApply)
+watch([flight, language], () => {
+  if (shareDialog.value?.open) openShare()
+})
 watch(language, () => {
   resultAnnouncement.value = t('updated', {
     from: flight.value.from.code,
@@ -914,11 +974,7 @@ watch(language, () => {
               <p v-if="error" class="seat-card__notice" role="status">
                 {{ t('previousResultHint') }}
               </p>
-              <p v-else class="seat-card__label">{{ t('recommendedSeat') }}</p>
               <h2><component :is="recommendedIcon" :size="33" />{{ recommendedTitle }}</h2>
-              <p v-if="!error && recommendedSide !== 'none'" class="seat-card__direction">
-                {{ t('seatDirectionHint') }}
-              </p>
               <div v-if="sunEvents.length" class="seat-card__events">
                 <button
                   v-for="event in sunEvents"
@@ -1124,7 +1180,15 @@ watch(language, () => {
         <X :size="20" />
       </button>
     </div>
-    <div class="boarding-pass">
+    <img
+      v-if="shareImageUrl"
+      class="share-dialog__image"
+      :src="shareImageUrl"
+      :alt="
+        t('shareImageAlt', { from: flight.from.code, to: flight.to.code, seat: recommendedTitle })
+      "
+    />
+    <div v-show="!shareImageUrl" ref="boardingPass" class="boarding-pass">
       <div class="boarding-pass__route">
         <div>
           <b class="mono">{{ flight.from.code }}</b
@@ -1165,7 +1229,29 @@ watch(language, () => {
     <button type="button" class="primary-button" @click="copyLink">
       <Copy :size="16" />{{ t('copyLink') }}
     </button>
-    <button v-if="shareSupported" type="button" class="share-dialog__native" @click="nativeShare">
+    <p v-if="shareImageLoading" class="share-dialog__hint" role="status">
+      {{ t('preparingImage') }}
+    </p>
+    <p v-if="shareImageError" class="share-dialog__hint" role="alert">
+      {{ t('imagePrepareFailed') }}
+    </p>
+    <button v-if="shareImageError" type="button" class="share-dialog__native" @click="openShare">
+      {{ t('retry') }}
+    </button>
+    <a
+      v-if="shareImageUrl"
+      class="share-dialog__download"
+      :href="shareImageUrl"
+      :download="shareImageName"
+      ><Download :size="16" />{{ t('saveImage') }}</a
+    >
+    <button
+      v-if="shareSupported"
+      type="button"
+      class="share-dialog__native"
+      :disabled="sharingImage"
+      @click="nativeShare"
+    >
       <Share2 :size="15" />{{ t('shareOther') }}
     </button>
   </dialog>

@@ -194,3 +194,36 @@ dialog {
     font-size: 12px;
   }
 }
+
+.share-dialog__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 24px;
+}
+.share-dialog__download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--accent);
+  font-size: var(--font-size-ui);
+  font-weight: 650;
+  &:hover {
+    background: var(--accent-soft);
+  }
+}
+.share-dialog__native {
+  min-height: 44px;
+  font-size: var(--font-size-ui);
+}
+.share-dialog__hint {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-meta);
+  line-height: 1.6;
+}
