@@ -59,7 +59,7 @@ input {
 }
 ::selection {
   color: var(--accent);
-  background: var(--lime);
+  background: var(--accent-soft);
 }
 .mono {
   font-family: $font-mono;
@@ -94,9 +94,9 @@ input {
 }
 .icon-button {
   @include flex-center;
-  width: 36px;
-  height: 36px;
-  border-radius: 3px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
   background: var(--surface-subtle);
   color: var(--text-secondary);
   &:hover {
@@ -112,7 +112,7 @@ input {
   min-height: 48px;
   padding: 12px 18px;
   border: 1px solid var(--accent);
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   background: var(--accent);
   color: #fff;
   font-size: 14px;
@@ -121,7 +121,7 @@ input {
     background 0.16s,
     transform 0.16s;
   &:hover {
-    background: #345348;
+    background: var(--accent-hover);
   }
   &:active {
     transform: translateY(1px);
@@ -133,10 +133,10 @@ input {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 9px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   > span {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-muted);
     font-weight: 400;
   }

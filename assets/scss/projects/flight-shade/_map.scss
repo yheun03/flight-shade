@@ -5,18 +5,18 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #213c33;
+  background: var(--surface);
   &__canvas {
     position: absolute;
     inset: 0;
     z-index: 1;
     width: 100%;
     height: 100%;
-    background: #213c33;
+    background: var(--surface);
     font-family: $font-sans;
   }
   &__canvas .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(125deg) saturate(0.25) brightness(0.8) contrast(0.85);
+    filter: grayscale(1) contrast(0.9) brightness(1.06);
   }
   &__compass {
     position: absolute;
@@ -27,14 +27,14 @@
     align-items: center;
     flex-direction: column;
     gap: 4px;
-    color: #c0c9ac;
+    color: var(--text-secondary);
     > svg {
       width: 14px;
       transform: rotate(-45deg);
     }
     > span {
       font-family: $font-mono;
-      font-size: 10px;
+      font-size: 12px;
     }
   }
   &__controls {
@@ -44,23 +44,23 @@
     bottom: 22px;
     display: flex;
     flex-direction: column;
-    border: 1px solid #aebd9555;
-    border-radius: 2px;
-    background: #213c33;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
     > button {
       @include flex-center;
-      width: 36px;
-      height: 36px;
-      color: #d2dbc0;
+      width: 44px;
+      height: 44px;
+      color: var(--text);
       background: transparent;
       &:hover {
-        background: #b9c5a31a;
+        background: var(--accent-soft);
       }
     }
     > span {
       width: 20px;
       margin: 1px auto;
-      border-top: 1px solid #b9c5a344;
+      border-top: 1px solid var(--border);
     }
   }
   &__error {
@@ -72,18 +72,18 @@
     max-width: 320px;
     padding: 10px 12px;
     border-left: 2px solid var(--sun);
-    color: #e5e7d8;
-    background: #213c33;
-    font-size: 11px;
+    color: var(--text);
+    background: var(--surface);
+    font-size: 12px;
     line-height: 1.7;
   }
   .leaflet-control-attribution {
-    color: #b3bea3;
-    background: #213c33;
+    color: var(--text-secondary);
+    background: var(--surface);
     font-family: $font-sans;
-    font-size: 8px;
+    font-size: 12px;
     > a {
-      color: #d0d7bd;
+      color: var(--accent);
     }
   }
   .leaflet-control-attribution > a:first-child {
@@ -91,11 +91,11 @@
   }
   .map-airport-label {
     padding: 5px 8px;
-    border: 1px solid #c8d0b355;
-    border-radius: 2px;
-    color: #f3f1e9;
-    background: #213c33;
-    font-size: 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    color: var(--accent);
+    background: var(--surface);
+    font-size: 12px;
     font-weight: 500;
     box-shadow: none;
     &::before {
@@ -104,25 +104,25 @@
   }
   .map-aircraft {
     @include flex-center;
-    color: #f3f1e9;
+    color: var(--accent);
     > span {
       display: flex;
       > svg {
         width: 33px;
         height: 33px;
-        filter: drop-shadow(0 1px 2px #14271e);
+        filter: drop-shadow(0 1px 2px #fff);
       }
     }
   }
   .map-sun {
     @include flex-center;
-    color: #e8b05d;
+    color: var(--sun);
     > svg {
       width: 34px;
       height: 34px;
     }
     &.is-night {
-      color: #cdd3c6;
+      color: var(--text-secondary);
     }
   }
 }
@@ -136,12 +136,12 @@
       right: 13px;
       bottom: 19px;
       > button {
-        width: 34px;
-        height: 34px;
+        width: 44px;
+        height: 44px;
       }
     }
     .leaflet-control-attribution {
-      font-size: 7px;
+      font-size: 12px;
     }
   }
 }

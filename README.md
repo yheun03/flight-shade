@@ -27,7 +27,7 @@ API 키나 별도 서버는 필요하지 않습니다. 좌석 계산과 공항 �
 - 조작: 요약 바 클릭과 핸들 드래그로 열고 접기, Esc로 접기. 입력에 포커스하면 시트 확장.
 - 시트 내부만 스크롤하며 ‘결과 보기’ 버튼은 하단에 고정. 모바일 키보드의 가시 영역과 하단 안전 영역 반영.
 
-Wanted Sans와 Space Grotesk, 종이색·포레스트·앰버를 사용하며 주요 정보와 기능을 중심으로 구성합니다.
+디자인은 [포트폴리오](https://yheun03.github.io/)에서 추출한 블루 `#2354d8`, 배경 `#f5f5f5`, 본문색 `#222a35`, 경계선 `#d1d6db`, 14px 및 18px 모서리 토큰을 사용합니다. Arial과 Pretendard, 시스템 고정폭 글꼴을 사용하며, 기존 SCSS 테마에서 색상과 간격을 관리합니다. 지도는 중립적인 회색 바탕에 블루 경로를 표시합니다.
 
 비행 중 일출·일몰이 발생하면 Lucide 아이콘과 예상 시각을 표시합니다. 배지나 타임라인 표시를 선택하면 해당 시점으로 이동합니다. 시각은 출발 공항의 현지 시간 기준이며 공유 URL에서도 같은 결과가 복원됩니다.
 
@@ -127,4 +127,4 @@ tests/                            좌우·이벤트 선호·시간대·URL·언�
 - 태양 위치: [SunCalc 1.9.0](https://github.com/mourner/suncalc/tree/v1.9.0), BSD-2-Clause
 - 지도: [Leaflet](https://leafletjs.com/), [OpenStreetMap](https://www.openstreetmap.org/copyright). [타일 이용 정책](https://operations.osmfoundation.org/policies/tiles/)을 따릅니다. 대규모 서비스로 운영할 때는 사용량에 맞는 타일 공급자를 선택하세요.
 
-계산 결과는 URL에만 포함되며 계정·DB·쿠키에 저장하지 않습니다. 지도 공급자는 화면에 표시할 지역의 타일 좌표를, Google Fonts와 jsDelivr는 폰트 요청을 받습니다.
+계산 결과는 URL에만 포함되며 계정·DB·쿠키에 저장하지 않습니다. 지도 공급자는 화면에 표시할 지역의 타일 좌표를, jsDelivr는 폰트 요청을 받습니다.

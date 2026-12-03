@@ -5,8 +5,8 @@
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
-  height: 72px;
-  padding: 0 32px;
+  height: 80px;
+  padding: 0 var(--space-fluid-lg);
   border-bottom: 1px solid var(--border);
   &__nav {
     display: flex;
@@ -26,8 +26,9 @@
 .wordmark {
   display: flex;
   align-items: center;
-  font-family: $font-mono;
-  font-size: 27px;
+  font-family: $font-sans;
+  color: var(--accent);
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: -1.5px;
   > span:not(.wordmark__icon, .wordmark__dot) {
@@ -47,7 +48,7 @@
     }
   }
   &__dot {
-    color: var(--sun);
+    color: var(--signal);
   }
 }
 .dashboard {
@@ -58,14 +59,14 @@
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
-  padding: 24px 32px;
+  padding: var(--space-fluid-md) var(--space-fluid-lg);
 }
 .workspace {
   display: grid;
-  grid-template-columns: 306px minmax(0, 1fr);
+  grid-template-columns: 330px minmax(0, 1fr);
   flex: 1;
   min-height: 0;
-  gap: 20px;
+  gap: var(--space-fluid-md);
 }
 .flight-panel {
   display: flex;
@@ -73,7 +74,7 @@
   min-width: 0;
   min-height: 0;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   &__body {
     flex: 1;
@@ -81,7 +82,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: #bcc4b1 transparent;
+    scrollbar-color: var(--divider) transparent;
   }
   &__footer {
     flex-shrink: 0;
@@ -97,11 +98,12 @@
   display: none;
 }
 .flight-form {
-  padding: 24px 22px 20px;
+  padding: 28px 24px 24px;
   h2 {
-    font-size: 24px;
+    color: var(--text-heading);
+    font-size: 28px;
     font-weight: 650;
-    letter-spacing: -0.8px;
+    letter-spacing: var(--tracking-heading);
   }
   &__airports {
     position: relative;
@@ -119,16 +121,16 @@
     width: 30px;
     height: 30px;
     border: 1px solid var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-control);
     background: var(--surface);
-    color: #64715b;
+    color: var(--text-secondary);
     &:hover {
       background: var(--accent-soft);
     }
   }
   &__rule {
     margin: 22px 0 19px;
-    border-top: 1px dashed #ccd1c0;
+    border-top: 1px solid var(--border);
   }
   &__dates {
     display: grid;
@@ -156,10 +158,10 @@
     min-height: 72px;
     padding: 12px;
     border: 1px solid var(--border);
-    border-radius: 3px;
-    background: var(--page);
+    border-radius: var(--radius-control);
+    background: var(--surface);
     > svg {
-      color: #7b876d;
+      color: var(--text-muted);
     }
     > svg:last-child {
       margin-left: auto;
@@ -167,9 +169,9 @@
     }
     &.is-open,
     &:focus-within {
-      border-color: #758665;
+      border-color: var(--accent);
       background: var(--surface);
-      outline: 1px solid #758665;
+      outline: 1px solid var(--accent);
     }
   }
   &__value {
@@ -201,7 +203,7 @@
       overflow: hidden;
       margin-top: 5px;
       color: var(--text-secondary);
-      font-size: 10px;
+      font-size: 12px;
       white-space: nowrap;
       text-overflow: ellipsis;
     }
@@ -217,11 +219,11 @@
     overscroll-behavior: contain;
     margin: 5px 0 0;
     padding: 4px;
-    border: 1px solid #bfc8b1;
-    border-radius: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
     background: var(--surface);
     list-style: none;
-    box-shadow: 0 8px 18px #1b30291a;
+    box-shadow: 0 8px 18px #191f281a;
     > li {
       display: flex;
       align-items: center;
@@ -244,7 +246,7 @@
           overflow: hidden;
           margin-top: 3px;
           color: var(--text-secondary);
-          font-size: 10px;
+          font-size: 12px;
           white-space: nowrap;
           text-overflow: ellipsis;
         }
@@ -267,11 +269,11 @@
   height: 44px;
   padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 3px;
-  background: var(--page);
+  border-radius: var(--radius-control);
+  background: var(--surface);
   &:focus-within {
-    outline: 1px solid #758665;
-    border-color: #758665;
+    outline: 1px solid var(--accent);
+    border-color: var(--accent);
   }
   > input {
     width: 100%;
@@ -282,7 +284,7 @@
     background: transparent;
     color: var(--text);
     font-family: $font-mono;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     &::-webkit-calendar-picker-indicator {
       width: 13px;
@@ -300,12 +302,12 @@
   height: 44px;
   padding: 0 13px;
   border: 1px solid var(--border);
-  border-radius: 3px;
-  background: var(--page);
+  border-radius: var(--radius-control);
+  background: var(--surface);
   color: var(--text-secondary);
   &:focus-within {
-    outline: 1px solid #758665;
-    border-color: #758665;
+    outline: 1px solid var(--accent);
+    border-color: var(--accent);
   }
   > input {
     width: 36px;
@@ -335,9 +337,9 @@
 .form-error {
   padding: 12px;
   margin-top: 15px;
-  border-left: 2px solid #b9772d;
-  color: #8b4b20;
-  background: #f2e8d8;
+  border-left: 2px solid var(--sun);
+  color: var(--sun);
+  background: var(--sun-soft);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -347,9 +349,9 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid #30483c;
-  border-radius: 4px;
-  background: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
   &__map-area {
     position: relative;
     flex: 1;
@@ -365,16 +367,16 @@
     left: 20px;
     max-width: calc(100% - 88px);
     padding: 10px 12px;
-    border: 1px solid #b9c5aa40;
-    border-radius: 2px;
-    color: #e1e4d4;
-    background: #213c33;
-    font-size: 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    background: var(--surface);
+    font-size: 12px;
     > .mono {
       padding-left: 9px;
-      border-left: 1px solid #b9c5aa44;
-      color: #c2cdae;
-      font-size: 11px;
+      border-left: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
     }
   }
 }
@@ -385,10 +387,10 @@
   right: 20px;
   width: 300px;
   padding: 17px 20px 0;
-  border-top: 3px solid var(--sun);
-  border-radius: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   color: var(--text);
-  background: var(--page);
+  background: var(--surface);
   h2 {
     display: flex;
     align-items: center;
@@ -398,7 +400,7 @@
     font-size: 32px;
     font-weight: 650;
     line-height: 1.3;
-    letter-spacing: -1.3px;
+    letter-spacing: var(--tracking-tight);
   }
   &--either h2 {
     font-size: 27px;
@@ -420,11 +422,11 @@
         align-items: center;
         gap: 3px;
         color: var(--text-secondary);
-        font-size: 9px;
+        font-size: 12px;
         white-space: normal;
         text-align: center;
         > svg {
-          width: 10px;
+          display: none;
         }
       }
       > b {
@@ -436,7 +438,7 @@
         > small {
           margin-left: 2px;
           color: var(--text-secondary);
-          font-size: 11px;
+          font-size: 12px;
         }
       }
     }
@@ -452,22 +454,22 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 38px;
-      border: 1px solid #bfc8b1;
-      border-radius: 2px;
-      color: #4c6041;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      color: var(--text-secondary);
       background: transparent;
-      font-size: 11px;
+      font-size: 12px;
       &:last-child {
         border-color: var(--accent);
-        color: var(--page);
+        color: #fff;
         background: var(--accent);
       }
       &:hover {
-        background: #dfe5d3;
+        background: var(--accent-soft);
       }
       &:last-child:hover {
-        background: #345348;
+        background: var(--accent-hover);
       }
     }
   }
@@ -481,7 +483,7 @@
   &__plane {
     width: 76px;
     height: 76px;
-    color: #78916d;
+    color: var(--text-muted);
   }
   &__side {
     display: grid;
@@ -492,9 +494,9 @@
     > span {
       width: 8px;
       height: 10px;
-      border: 1px solid #b9c3aa;
+      border: 1px solid var(--border);
       border-radius: 1px;
-      background: #e9ebdf;
+      background: var(--surface-subtle);
       &:nth-child(5) {
         grid-column: 1;
       }
@@ -506,8 +508,8 @@
       width: 45px;
       padding: 3px 0;
       margin-top: 3px;
-      color: #78816d;
-      font-size: 8px;
+      color: var(--text-secondary);
+      font-size: 12px;
       font-weight: 500;
       display: flex;
       align-items: center;
@@ -518,19 +520,19 @@
     }
     &.is-recommended {
       > span {
-        border-color: #54713e;
-        background: #c9daa3;
+        border-color: var(--accent);
+        background: var(--accent);
       }
       > b {
-        color: #40592f;
-        background: #dfe7cf;
+        color: var(--accent);
+        background: var(--accent-soft);
       }
     }
   }
   &__sun {
     position: absolute;
     top: 42px;
-    color: #b57827;
+    color: var(--sun);
     &--right {
       right: 9px;
     }
@@ -542,12 +544,12 @@
 .flight-timeline {
   flex-shrink: 0;
   padding: 16px 22px 13px;
-  border-top: 1px solid #bec8aa33;
-  color: #d6dccb;
-  background: #213c33;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  background: var(--surface);
   &__elapsed {
-    color: #a9b99a;
-    font-size: 11px;
+    color: var(--text-secondary);
+    font-size: 12px;
   }
   &__player {
     display: flex;
@@ -559,15 +561,15 @@
     @include flex-center;
     width: 32px;
     height: 30px;
-    border: 1px solid #91a77a66;
-    border-radius: 2px;
-    color: #d7e3c3;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    color: var(--accent);
     background: transparent;
     > svg {
       width: 12px;
     }
     &:hover {
-      background: #bec8aa22;
+      background: var(--accent-soft);
     }
   }
   &__track {
@@ -597,16 +599,16 @@
         height: 14px;
         margin-top: -5px;
         appearance: none;
-        border: 2px solid #f3f1e9;
+        border: 2px solid var(--surface);
         border-radius: 50%;
-        background: #78925d;
+        background: var(--accent);
       }
       &::-moz-range-thumb {
         width: 11px;
         height: 11px;
-        border: 2px solid #f3f1e9;
+        border: 2px solid var(--surface);
         border-radius: 50%;
-        background: #78925d;
+        background: var(--accent);
       }
     }
   }
@@ -621,16 +623,16 @@
       flex: 1;
       min-width: 0;
       &.is-right {
-        background: #d2a45d;
+        background: var(--sun);
       }
       &.is-left {
-        background: #d8c18e;
+        background: #c78c43;
       }
       &.is-front {
-        background: #b2bf98;
+        background: #8496b3;
       }
       &.is-night {
-        background: #83948b;
+        background: #566273;
       }
     }
   }
@@ -640,12 +642,12 @@
   grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
   padding-top: 9px;
-  border-top: 1px solid #c0d0a824;
+  border-top: 1px solid var(--border);
   > div > span {
     display: block;
-    color: #a6b59a;
+    color: var(--text-secondary);
     font-family: $font-mono;
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: 1.3px;
   }
   b {
@@ -653,23 +655,23 @@
     align-items: center;
     gap: 9px;
     margin-top: 3px;
-    color: var(--page);
-    font-size: 29px;
+    color: var(--text-heading);
+    font-size: 32px;
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: 0.5px;
     > small {
-      color: #c2ccba;
+      color: var(--text-secondary);
       font-family: $font-sans;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 400;
       letter-spacing: 0;
     }
   }
   p {
     margin-top: 4px;
-    color: #b6c1aa;
-    font-size: 10px;
+    color: var(--text-secondary);
+    font-size: 12px;
   }
   &__arrival {
     text-align: right;
@@ -681,13 +683,13 @@
     padding: 0 10px;
     text-align: center;
     > span:first-child {
-      color: #c9d2bd;
+      color: var(--text-secondary);
       font-family: $font-sans;
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0;
     }
     > span:last-child {
-      font-size: 9px;
+      font-size: 12px;
       letter-spacing: 0.5px;
     }
     > div {
@@ -695,10 +697,10 @@
       align-items: center;
       gap: 12px;
       margin: 7px 0;
-      color: #c2cea7;
+      color: var(--accent);
       > i {
         flex: 1;
-        border-top: 1px dashed #b9c5a355;
+        border-top: 1px dashed var(--divider);
       }
       > svg {
         transform: rotate(45deg);
@@ -717,14 +719,14 @@
   max-width: calc(100% - 32px);
   padding: 13px 18px;
   transform: translateX(-50%);
-  border: 1px solid #92a37b;
-  border-radius: 3px;
-  color: #f3f1e9;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  color: var(--surface);
   background: var(--accent);
   font-size: 12px;
   line-height: 1.7;
   > svg {
-    color: var(--lime);
+    color: var(--accent-soft);
   }
 }
 .toast-enter-active,
@@ -766,19 +768,19 @@
     }
   }
   .seat-card__stats > div > span {
-    font-size: 8px;
+    font-size: 12px;
     gap: 2px;
   }
   .field__control {
     padding-inline: 6px;
     > input {
-      font-size: 11px;
+      font-size: 12px;
     }
   }
   .route-summary b {
     font-size: 25px;
     > small {
-      font-size: 10px;
+      font-size: 12px;
     }
   }
 }
@@ -872,7 +874,7 @@
     width: 100%;
     height: 100%;
     padding: 0;
-    background: #14261b66;
+    background: #191f2866;
   }
   .flight-panel {
     --sheet-height: min(54dvh, 460px);
@@ -886,11 +888,11 @@
       var(--sheet-max-height)
     );
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    border: 1px solid #cbd0bd;
+    border: 1px solid var(--border);
     border-bottom: 0;
-    border-radius: 14px 14px 0 0;
-    background: var(--page);
-    box-shadow: 0 -5px 22px #152c201a;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    background: var(--surface);
+    box-shadow: 0 -5px 22px #191f281a;
     transition: height 0.24s cubic-bezier(0.2, 0.7, 0.3, 1);
     &--collapsed {
       --sheet-height: calc(var(--sheet-peek-height) + env(safe-area-inset-bottom, 0px));
@@ -917,8 +919,8 @@
       > span {
         width: 34px;
         height: 3px;
-        border-radius: 2px;
-        background: #a1ac92;
+        border-radius: var(--radius-control);
+        background: var(--divider);
       }
       &:focus-visible {
         outline-offset: -4px;
@@ -948,12 +950,12 @@
           font-weight: 600;
           letter-spacing: -0.6px;
           > svg {
-            color: #8b9779;
+            color: var(--accent);
           }
         }
         > span {
           color: var(--text-secondary);
-          font-size: 11px;
+          font-size: 12px;
         }
       }
     }
@@ -962,8 +964,8 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
-      color: #4f6540;
-      font-size: 11px;
+      color: var(--accent);
+      font-size: 12px;
     }
     &__body {
       flex: 1;
@@ -974,7 +976,7 @@
     }
     &__footer {
       padding: 15px 22px;
-      background: var(--page);
+      background: var(--surface);
     }
     &--collapsed .flight-panel__body,
     &--collapsed .flight-panel__footer {
@@ -1033,7 +1035,7 @@
       }
     }
     > span {
-      font-size: 10px;
+      font-size: 12px;
     }
   }
   .airport-field__options {
@@ -1093,7 +1095,7 @@
     }
     &--either h2 {
       font-size: 20px;
-      letter-spacing: -0.8px;
+      letter-spacing: var(--tracking-heading);
       > svg {
         width: 20px;
       }
@@ -1104,7 +1106,7 @@
       > div {
         gap: 5px;
         > span {
-          font-size: 9px;
+          font-size: 12px;
         }
         > b {
           font-size: 24px;
@@ -1115,8 +1117,8 @@
       grid-column: 1 / -1;
       padding: 10px 0;
       > button {
-        min-height: 36px;
-        font-size: 11px;
+        min-height: 44px;
+        font-size: 12px;
       }
     }
   }
@@ -1141,7 +1143,7 @@
       > b {
         left: -13px;
         width: 41px;
-        font-size: 7px;
+        font-size: 12px;
       }
     }
     &__sun {
@@ -1162,16 +1164,16 @@
     max-width: calc(100% - 77px);
     padding: 8px 9px;
     gap: 6px;
-    font-size: 10px;
+    font-size: 12px;
     > .mono {
-      font-size: 10px;
+      font-size: 12px;
       padding-left: 6px;
     }
   }
   .flight-timeline {
     padding: 12px 18px 10px;
     &__elapsed {
-      font-size: 10px;
+      font-size: 12px;
     }
     &__player {
       padding: 5px 0 8px;
@@ -1187,15 +1189,15 @@
       font-size: 25px;
       gap: 6px;
       > small {
-        font-size: 10px;
+        font-size: 12px;
       }
     }
     p {
       margin-top: 3px;
-      font-size: 9px;
+      font-size: 12px;
     }
     > div > span {
-      font-size: 7px;
+      font-size: 12px;
     }
     &__middle {
       padding-inline: 7px;
@@ -1203,10 +1205,10 @@
         margin-block: 5px;
       }
       > span:first-child {
-        font-size: 10px;
+        font-size: 12px;
       }
       > span:last-child {
-        font-size: 8px;
+        font-size: 12px;
       }
     }
   }
@@ -1214,7 +1216,7 @@
     bottom: calc(var(--sheet-peek-height) + env(safe-area-inset-bottom, 0px) + 12px);
     width: max-content;
     padding: 11px 13px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 @media (max-width: 960px) and (max-height: 740px) {
@@ -1263,7 +1265,7 @@
     font-size: 24px;
   }
   .field-label > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .seat-card h2 {
     font-size: 25px;
@@ -1273,12 +1275,12 @@
   }
   .seat-card__stats > div > span {
     gap: 2px;
-    font-size: 8px;
+    font-size: 12px;
   }
   .route-summary b {
     font-size: 22px;
     > small {
-      font-size: 9px;
+      font-size: 12px;
     }
   }
 }
@@ -1324,7 +1326,7 @@
           font-size: 19px;
         }
         > span {
-          font-size: 10px;
+          font-size: 12px;
         }
       }
     }
@@ -1417,17 +1419,17 @@
     gap: 5px;
     min-height: 30px;
     padding: 5px 7px;
-    border: 1px solid #d9c8a8;
-    border-radius: 2px;
-    background: #eee7d8;
-    color: #765221;
-    font-size: 10px;
+    border: 1px solid #ead1b5;
+    border-radius: var(--radius-control);
+    background: var(--sun-soft);
+    color: var(--sun);
+    font-size: 12px;
     > time {
-      font-size: 10px;
+      font-size: 12px;
     }
     &:hover {
-      background: #e8dcc5;
-      border-color: #b88a48;
+      background: #fbe6cd;
+      border-color: var(--sun);
     }
   }
 }
@@ -1449,10 +1451,10 @@
     height: 26px;
     padding: 0;
     transform: translateX(-50%);
-    border: 1px solid #cba36466;
-    border-radius: 2px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
     background: var(--accent);
-    color: #e8b974;
+    color: var(--sun);
     pointer-events: auto;
     &::after {
       content: '';
@@ -1460,13 +1462,13 @@
       top: 100%;
       left: 50%;
       height: 5px;
-      border-left: 1px solid #d2a45d;
+      border-left: 1px solid var(--sun);
     }
     &:hover {
-      background: #3a5141;
+      background: var(--accent-soft);
     }
     &:focus-visible {
-      outline-color: var(--lime);
+      outline-color: var(--accent-soft);
     }
   }
 }
@@ -1476,11 +1478,11 @@
   max-width: 100px;
   padding: 8px;
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   color: var(--text);
   background: var(--surface);
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
 }
 .header__nav {
   gap: 8px;
@@ -1531,7 +1533,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--page);
+  color: #fff;
   background: var(--accent);
   font-size: 13px;
 }
@@ -1551,7 +1553,7 @@
 }
 .flight-map button:focus-visible,
 .flight-timeline button:focus-visible {
-  outline-color: var(--lime);
+  outline-color: var(--accent-soft);
 }
 :root[lang='en'] {
   font-family: 'Space Grotesk', sans-serif;
@@ -1566,7 +1568,7 @@
   }
   .language-select {
     width: 82px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .seat-card__actions > button {
     min-height: 40px;

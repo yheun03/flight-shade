@@ -51,7 +51,7 @@ function drawRoute() {
     return [Math.max(-85, Math.min(85, point.lat)), longitude]
   })
   L.polyline(path, {
-    color: '#d8d7b5',
+    color: '#2354d8',
     weight: 2.5,
     opacity: 0.95,
     dashArray: '5 7',
@@ -63,9 +63,9 @@ function drawRoute() {
   ]) {
     L.circleMarker(path[index], {
       radius: 5,
-      color: '#f3f1e9',
+      color: '#2354d8',
       weight: 2,
-      fillColor: '#213c33',
+      fillColor: '#fff',
       fillOpacity: 1,
     })
       .addTo(routeLayer)
@@ -114,7 +114,7 @@ function drawPosition() {
   })
   if (!sunlight) {
     sunlightLine = L.polyline([position, sunPosition], {
-      color: '#de9c42',
+      color: '#a65b13',
       weight: 1,
       dashArray: '3 6',
       opacity: 0.6,

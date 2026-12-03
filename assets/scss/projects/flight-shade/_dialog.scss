@@ -8,11 +8,11 @@ dialog {
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--page);
+  border-radius: var(--radius-card);
+  background: var(--surface);
   color: var(--text);
   &::backdrop {
-    background: #14261bbf;
+    background: #191f2899;
   }
   h2 {
     margin-top: 16px;
@@ -63,9 +63,9 @@ dialog {
 .boarding-pass {
   margin: 24px 0;
   overflow: hidden;
-  border: 1px solid #46634c;
-  border-radius: 3px;
-  color: #d4e5bf;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  color: #fff;
   background: var(--accent);
   &__route {
     display: flex;
@@ -86,11 +86,11 @@ dialog {
       }
       > span {
         font-size: 12px;
-        color: #a6ba96;
+        color: #e1e9ff;
       }
     }
     > svg {
-      color: #8ca778;
+      color: #e1e9ff;
       transform: rotate(45deg);
     }
   }
@@ -114,8 +114,8 @@ dialog {
     justify-content: space-between;
     gap: 10px;
     padding: 20px 25px;
-    border-top: 1px dashed #bfd2a24d;
-    background: #294438;
+    border-top: 1px dashed #ffffff40;
+    background: var(--accent-hover);
     &::before,
     &::after {
       content: '';
@@ -124,7 +124,7 @@ dialog {
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: var(--page);
+      background: var(--surface);
     }
     &::before {
       left: -7px;
@@ -151,7 +151,7 @@ dialog {
     padding: 0 12px;
     margin-bottom: 14px;
     border: 1px solid var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-card);
     color: var(--text-secondary);
     background: #fff;
     font-size: 12px;
@@ -163,7 +163,7 @@ dialog {
     gap: 7px;
     width: 100%;
     padding: 14px 10px 0;
-    color: #7d8d71;
+    color: var(--text-secondary);
     background: transparent;
     font-size: 12px;
   }
@@ -171,7 +171,7 @@ dialog {
 @media (max-width: 700px) {
   dialog {
     padding: 24px 21px;
-    border-radius: 4px;
+    border-radius: var(--radius-card);
     h2 {
       font-size: 22px;
     }
@@ -191,7 +191,7 @@ dialog {
     display: flex;
     align-items: center;
     gap: 5px;
-    color: #e3bc7c;
-    font-size: 11px;
+    color: #fff;
+    font-size: 12px;
   }
 }
