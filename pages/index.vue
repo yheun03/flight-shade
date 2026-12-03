@@ -1073,7 +1073,7 @@ watch(language, () => {
                 <span
                   v-for="(sample, index) in flight.samples"
                   :key="index"
-                  :class="`is-${sample.side}`"
+                  :class="sample.side === 'night' ? 'is-night' : 'is-day'"
                 />
               </div>
               <div v-if="sunEvents.length" class="flight-timeline__events">

@@ -644,14 +644,8 @@
     > span {
       flex: 1;
       min-width: 0;
-      &.is-right {
-        background: var(--timeline-sun-right);
-      }
-      &.is-left {
-        background: var(--timeline-sun-left);
-      }
-      &.is-front {
-        background: var(--timeline-sun-front);
+      &.is-day {
+        background: var(--timeline-day);
       }
       &.is-night {
         background: var(--timeline-night);
@@ -1456,6 +1450,9 @@
   inset: 0;
   pointer-events: none;
   > button {
+    --event-color: var(--timeline-sunset);
+    --event-surface: var(--timeline-sunset-soft);
+    --event-hover: var(--timeline-sunset-hover);
     position: absolute;
     z-index: 2;
     top: -18px;
@@ -1466,10 +1463,10 @@
     height: 26px;
     padding: 0;
     transform: translateX(-50%);
-    border: 1px solid var(--timeline-event);
+    border: 1px solid var(--event-color);
     border-radius: var(--radius-control);
-    background: var(--sun-soft);
-    color: var(--timeline-event);
+    background: var(--event-surface);
+    color: var(--event-color);
     pointer-events: auto;
     &::after {
       content: '';
@@ -1477,10 +1474,15 @@
       top: 100%;
       left: 50%;
       height: 5px;
-      border-left: 1px solid var(--timeline-event);
+      border-left: 1px solid var(--event-color);
     }
     &:hover {
-      background: var(--timeline-event-hover);
+      background: var(--event-hover);
+    }
+    &.is-sunrise {
+      --event-color: var(--timeline-sunrise);
+      --event-surface: var(--timeline-sunrise-soft);
+      --event-hover: var(--timeline-sunrise-hover);
     }
     &:focus-visible {
       outline-color: var(--accent);
