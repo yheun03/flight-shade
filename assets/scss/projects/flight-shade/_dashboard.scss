@@ -81,7 +81,7 @@
 }
 .workspace {
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr);
+  grid-template-columns: 460px minmax(0, 1fr);
   flex: 1;
   min-height: 0;
   gap: var(--space-fluid-md);
@@ -126,7 +126,7 @@
   &__airports {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
-    align-items: end;
+    align-items: stretch;
     gap: 6px;
     margin-top: 16px;
   }
@@ -134,8 +134,8 @@
     @include flex-center;
     width: 44px;
     height: 44px;
-    margin-bottom: 12px;
-
+    align-self: center;
+    margin: 30px 0 0;
     border: 1px solid var(--border);
     border-radius: var(--radius-control);
     background: var(--surface);
@@ -225,15 +225,14 @@
     }
   }
   &__options {
-    position: absolute;
-    z-index: 50;
-    top: 100%;
-    left: 0;
-    right: 0;
+    position: fixed;
+    z-index: 1100;
+    width: max-content;
+    max-width: calc(100dvw - 16px);
     max-height: 250px;
     overflow: auto;
     overscroll-behavior: contain;
-    margin: 5px 0 0;
+    margin: 0;
     padding: 4px;
     border: 1px solid var(--border);
     border-radius: var(--radius-control);
@@ -257,14 +256,15 @@
         flex: 1;
         min-width: 0;
         font-size: 13px;
+        white-space: normal;
+        overflow-wrap: anywhere;
         > small {
           display: block;
-          overflow: hidden;
           margin-top: 3px;
           color: var(--text-secondary);
           font-size: 12px;
-          white-space: nowrap;
-          text-overflow: ellipsis;
+          white-space: normal;
+          overflow-wrap: anywhere;
         }
       }
       &:hover,
@@ -765,7 +765,7 @@
     padding: 20px 22px;
   }
   .workspace {
-    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-columns: 380px minmax(0, 1fr);
     gap: 14px;
   }
   .flight-form {
@@ -1054,14 +1054,6 @@
     > span {
       font-size: 12px;
     }
-  }
-  .airport-field__options {
-    min-width: 235px;
-    max-height: min(250px, calc(var(--app-height, 100dvh) * 0.45));
-  }
-  .airport-field:last-child .airport-field__options {
-    left: auto;
-    right: 0;
   }
   .field__control {
     padding-inline: 12px;
@@ -1706,23 +1698,43 @@
 }
 
 .flight-form__airports .airport-field {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 .flight-form__airports .airport-field__control {
-  min-height: 68px;
+  position: relative;
+  flex: 1;
+  min-height: 90px;
   padding: 10px;
   gap: 4px;
   > svg:first-child {
     display: none;
   }
+  > svg:last-child {
+    position: absolute;
+    top: 16px;
+    right: 10px;
+  }
 }
 .flight-form__airports .airport-field__value > input {
+  padding-right: 20px;
   font-size: 24px;
   line-height: 1.1;
 }
-.flight-form__airports .airport-field__value > span {
-  margin-top: 3px;
+.flight-form__airports .airport-field__description {
+  overflow: visible;
+  margin-top: 4px;
   line-height: 1.4;
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  > span {
+    display: block;
+  }
+  &.is-searching {
+    visibility: hidden;
+  }
 }
 @media (max-height: 820px) and (min-width: 961px) {
   .dashboard__intro {

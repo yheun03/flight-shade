@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { MapPin, ChevronDown, Check } from '@lucide/vue'
 import { translate } from '~/i18n/index.js'
 
@@ -23,6 +23,8 @@ const open = ref(false)
 const query = ref('')
 const activeIndex = ref(-1)
 const input = ref(null)
+const options = ref(null)
+const optionsStyle = ref({})
 let pendingConfirm = false
 const selected = computed(() =>
   props.airports.find((airport) => airport.code === props.modelValue.trim().toUpperCase()),
@@ -57,6 +59,55 @@ function focus() {
   query.value = ''
   activeIndex.value = -1
 }
+function openControl() {
+  if (!open.value) focus()
+  input.value?.focus()
+}
+function positionOptions() {
+  if (!open.value || !options.value || !input.value) return
+  const control = input.value.closest('.airport-field__control')
+  const bounds = control.getBoundingClientRect()
+  const panelBounds = control.closest('.flight-panel__body')?.getBoundingClientRect()
+  if (panelBounds && (bounds.bottom < panelBounds.top || bounds.top > panelBounds.bottom)) {
+    open.value = false
+    return
+  }
+  const viewport = window.visualViewport
+  const viewportLeft = viewport?.offsetLeft || 0
+  const viewportTop = viewport?.offsetTop || 0
+  const viewportWidth = viewport?.width || document.documentElement.clientWidth
+  const viewportBottom = viewportTop + (viewport?.height || window.innerHeight)
+  const maxWidth = Math.max(0, viewportWidth - 16)
+  const width = Math.min(
+    Math.max(options.value.getBoundingClientRect().width, bounds.width),
+    maxWidth,
+  )
+  const below = Math.max(0, viewportBottom - bounds.bottom - 14)
+  const above = Math.max(0, bounds.top - viewportTop - 14)
+  const openBelow = below >= Math.min(160, options.value.scrollHeight) || below >= above
+  const maxHeight = Math.min(250, openBelow ? below : above)
+  const height = Math.min(options.value.scrollHeight, maxHeight)
+  optionsStyle.value = {
+    left: `${Math.max(viewportLeft + 8, Math.min(bounds.left, viewportLeft + viewportWidth - width - 8))}px`,
+    top: `${openBelow ? bounds.bottom + 6 : bounds.top - height - 6}px`,
+    minWidth: `${Math.min(bounds.width, maxWidth)}px`,
+    maxWidth: `${maxWidth}px`,
+    maxHeight: `${maxHeight}px`,
+  }
+}
+watch([open, matches, () => props.language], () => nextTick(positionOptions), { flush: 'post' })
+onMounted(() => {
+  window.addEventListener('resize', positionOptions)
+  document.addEventListener('scroll', positionOptions, true)
+  window.visualViewport?.addEventListener('resize', positionOptions)
+  window.visualViewport?.addEventListener('scroll', positionOptions)
+})
+onUnmounted(() => {
+  window.removeEventListener('resize', positionOptions)
+  document.removeEventListener('scroll', positionOptions, true)
+  window.visualViewport?.removeEventListener('resize', positionOptions)
+  window.visualViewport?.removeEventListener('scroll', positionOptions)
+})
 function onInput(event) {
   pendingConfirm = false
   query.value = event.target.value
@@ -140,7 +191,7 @@ watch(
     "
   >
     <label :for="id" class="field-label">{{ label }}</label>
-    <div class="airport-field__control" :class="{ 'is-open': open }">
+    <div class="airport-field__control" :class="{ 'is-open': open }" @click="openControl">
       <MapPin :size="18" />
       <div class="airport-field__value">
         <input
@@ -170,39 +221,51 @@ watch(
           @input="onInput"
           @keydown="onKey"
         />
-        <span v-if="selected && !open">{{ city(selected) }} · {{ name(selected) }}</span>
+        <span
+          v-if="selected"
+          class="airport-field__description"
+          :class="{ 'is-searching': open }"
+          :aria-hidden="open || undefined"
+        >
+          <span>{{ city(selected) }}</span>
+          <span>{{ name(selected) }}</span>
+        </span>
       </div>
       <ChevronDown :size="16" />
     </div>
     <span :id="`${id}-status`" class="sr-only" role="status">{{
       open ? (loading ? t('loadingAirports') : t('airportCount', { count: matches.length })) : ''
     }}</span>
-    <ul
-      v-if="open"
-      :id="`${id}-list`"
-      class="airport-field__options"
-      role="listbox"
-      :aria-label="t('airportResults', { label })"
-    >
-      <li v-if="!matches.length" class="airport-field__empty" role="option" aria-disabled="true">
-        {{ t(loading ? 'loadingAirports' : 'noAirports') }}
-      </li>
-      <li
-        v-for="(airport, index) in matches"
-        :id="`${id}-option-${index}`"
-        :key="airport.code"
-        role="option"
-        :aria-selected="activeIndex === index"
-        :class="{ 'is-active': activeIndex === index }"
-        @mousedown.prevent
-        @click="choose(airport)"
+    <Teleport v-if="open" to=".flight-panel">
+      <ul
+        v-if="open"
+        ref="options"
+        :style="optionsStyle"
+        :id="`${id}-list`"
+        class="airport-field__options"
+        role="listbox"
+        :aria-label="t('airportResults', { label })"
       >
-        <b class="mono">{{ airport.code }}</b>
-        <span
-          >{{ city(airport) }}<small>{{ name(airport) }}</small></span
+        <li v-if="!matches.length" class="airport-field__empty" role="option" aria-disabled="true">
+          {{ t(loading ? 'loadingAirports' : 'noAirports') }}
+        </li>
+        <li
+          v-for="(airport, index) in matches"
+          :id="`${id}-option-${index}`"
+          :key="airport.code"
+          role="option"
+          :aria-selected="activeIndex === index"
+          :class="{ 'is-active': activeIndex === index }"
+          @mousedown.prevent
+          @click="choose(airport)"
         >
-        <Check v-if="modelValue === airport.code" :size="16" />
-      </li>
-    </ul>
+          <b class="mono">{{ airport.code }}</b>
+          <span
+            >{{ city(airport) }}<small>{{ name(airport) }}</small></span
+          >
+          <Check v-if="modelValue === airport.code" :size="16" />
+        </li>
+      </ul>
+    </Teleport>
   </div>
 </template>
