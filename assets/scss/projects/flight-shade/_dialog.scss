@@ -194,32 +194,3 @@ dialog {
     font-size: 12px;
   }
 }
-
-.flight-guide {
-  margin: 0 24px 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  color: var(--text-secondary);
-  font-size: var(--font-size-ui);
-  line-height: var(--line-height-body);
-  > summary {
-    padding-block: 10px;
-    color: var(--text);
-    font-weight: 650;
-    cursor: pointer;
-  }
-  > p {
-    margin-top: 16px;
-  }
-  .guide-details {
-    margin-block: 24px;
-  }
-  dt {
-    color: var(--text-heading);
-  }
-  a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-}

@@ -100,20 +100,18 @@ export default {
   fitRoute: 'Show the entire flight path',
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
-  guideTitle: 'Calculation method and FAQ',
-  guideSources: 'Public calculation sources',
-  guideTime: 'Which time zone should I use?',
+  guideTime: 'Departure time',
   guideTimeAnswer: 'Use the departure airport’s local time. Daylight saving time is included.',
-  guideSides: 'How are left and right defined?',
+  guideSides: 'Left and right',
   guideSidesAnswer:
     'Sides are relative to the direction of travel. Sunrise and sunset preferences use the sun’s direction at that event.',
-  guideRatio: 'What do the sun percentages mean?',
+  guideRatio: 'Sun percentages',
   guideRatioAnswer:
     'Percentages show the share of the flight with the sun in each direction. Shade favors less exposure; sunshine favors more exposure.',
-  guideEvents: 'How are sunrise and sunset calculated?',
+  guideEvents: 'Sunrise and sunset',
   guideEventsAnswer:
     'Events are horizon crossings along the moving flight path at an estimated altitude. Times use the departure airport’s time zone. Flights without an event say so.',
-  guideAccuracy: 'How accurate are the recommendations?',
+  guideAccuracy: 'Accuracy',
   guideAccuracyAnswer:
     'Estimates use a great-circle route and SunCalc solar positions. Actual routing, weather, aircraft attitude and window geometry are not included.',
   invalidDate: 'Enter a valid departure date and time.',

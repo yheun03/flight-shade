@@ -31,16 +31,6 @@ for (const language of ['ko', 'en']) {
     assert.ok(html.includes(`hreflang="en" href="${canonical}en/"`))
     assert.equal(schema.url, expected)
   }
-  const faq = JSON.parse(html.match(/id="faq-schema">([\s\S]*?)<\/script>/)?.[1] || 'null')
-  assert.equal(faq?.['@type'], 'FAQPage')
-  assert.equal(faq.inLanguage, language)
-  assert.equal(faq.mainEntity.length, 5)
-  assert.ok(html.includes('id="flight-guide"'), `${language}: visible calculation guide`)
-  for (const item of faq.mainEntity) {
-    assert.ok(html.includes(item.name), `${language}: FAQ question matches visible content`)
-    const escaped = item.acceptedAnswer.text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-    assert.ok(html.includes(escaped), `${language}: FAQ answer matches visible content`)
-  }
   const assets = [...html.matchAll(/(?:src|href)="([^"]*\/assets\/[^"?]+)"/g)].map(
     (match) => match[1],
   )

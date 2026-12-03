@@ -130,9 +130,9 @@ https://yheun03.github.io/flight-shade/?from=ICN&to=KIX&date=2026-11-07&time=14%
 
 ### 검색 및 답변형 콘텐츠
 
-화면의 ‘계산 방법과 자주 묻는 질문’에서 시간대, 좌석 방향, 햇빛 비율, 일출과 일몰 계산 방법, 결과의 한계를 확인할 수 있습니다. 본문과 동일한 한국어 및 영어 FAQ 구조화 데이터를 생성하며, 계산 출처인 SunCalc와 공항 데이터 링크를 제공합니다. 빌드 검사는 FAQ가 실제 화면의 문구와 일치하는지 검사합니다.
+헤더의 이용 안내에서 시간대, 좌석 방향, 햇빛 비율, 일출과 일몰 계산 방법, 결과의 한계를 확인할 수 있습니다. WebApplication 구조화 데이터와 공개 계산 출처를 제공합니다.
 
-GEO와 AEO는 검색 및 AI 답변에서 내용을 이해할 수 있도록 공개된 설명, 출처, 구조화 데이터를 정리하는 방식으로 적용합니다. 검색 노출, AI 인용 또는 FAQ 리치 결과를 보장하지 않습니다. [Google 공식 안내](https://developers.google.com/search/docs/appearance/ai-features)를 참고합니다.
+GEO와 AEO는 검색 및 AI 답변에서 내용을 이해할 수 있도록 공개된 설명, 출처, 구조화 데이터를 정리하는 방식으로 적용합니다. 검색 노출이나 AI 인용을 보장하지 않습니다. [Google 공식 안내](https://developers.google.com/search/docs/appearance/ai-features)를 참고합니다.
 
 ## 프로젝트 구조
 

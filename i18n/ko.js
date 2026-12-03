@@ -100,20 +100,18 @@ export default {
   fitRoute: '전체 비행 경로 보기',
   zoomIn: '지도 확대',
   zoomOut: '지도 축소',
-  guideTitle: '계산 방법과 자주 묻는 질문',
-  guideSources: '계산에 사용한 공개 자료',
-  guideTime: '출발 시간은 어느 나라 기준인가요?',
+  guideTime: '출발 시간',
   guideTimeAnswer: '출발 공항의 현지 시간 기준이며 서머타임을 반영합니다.',
-  guideSides: '좌석의 왼쪽과 오른쪽은 어떻게 구분하나요?',
+  guideSides: '좌우 방향',
   guideSidesAnswer:
     '기수가 향하는 방향 기준입니다. 일출·일몰 선호는 해당 시점의 태양 방향으로 추천합니다.',
-  guideRatio: '햇빛 비율은 무엇을 뜻하나요?',
+  guideRatio: '햇빛 비율',
   guideRatioAnswer:
     '전체 비행 중 각 방향에 해가 있는 비율입니다. 그늘 선호는 햇빛이 적은 쪽, 햇빛 선호는 많은 쪽을 추천합니다.',
-  guideEvents: '일출과 일몰 시각은 어떻게 계산하나요?',
+  guideEvents: '일출과 일몰',
   guideEventsAnswer:
     '이동 경로와 근사 고도에서 태양이 지평선을 통과하는 시점입니다. 시각은 출발 공항 현지 기준이며, 발생하지 않으면 없다고 표시합니다.',
-  guideAccuracy: '추천 결과는 얼마나 정확한가요?',
+  guideAccuracy: '정확도',
   guideAccuracyAnswer:
     '대권 경로와 SunCalc의 태양 위치를 사용한 예상 결과입니다. 실제 항로·날씨·기체 자세·창문 구조는 반영하지 않습니다.',
   invalidDate: '올바른 출발 날짜와 시간을 입력해 주세요.',

@@ -9,19 +9,6 @@ export function pageMetadata(language, siteUrl = '') {
     description: messages.description,
     canonical,
     alternates: base ? { ko: base, en: `${base}en/`, 'x-default': base } : {},
-    faqSchema: {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      inLanguage: language,
-      ...(canonical ? { '@id': `${canonical}#flight-guide` } : {}),
-      mainEntity: ['guideTime', 'guideSides', 'guideRatio', 'guideEvents', 'guideAccuracy'].map(
-        (key) => ({
-          '@type': 'Question',
-          name: messages[key],
-          acceptedAnswer: { '@type': 'Answer', text: messages[`${key}Answer`] },
-        }),
-      ),
-    },
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
@@ -95,7 +82,6 @@ export function metadataHead(language, siteUrl = '') {
         ]
       : []),
     `<script type="application/ld+json" id="app-schema">${JSON.stringify(metadata.schema).replaceAll('<', '\\u003c')}</script>`,
-    `<script type="application/ld+json" id="faq-schema">${JSON.stringify(metadata.faqSchema).replaceAll('<', '\\u003c')}</script>`,
   ].join('\n')
 }
 
@@ -116,8 +102,6 @@ export function updatePageMetadata(language, siteUrl, title) {
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', metadata.canonical)
   const schema = document.getElementById('app-schema')
   if (schema) schema.textContent = JSON.stringify(metadata.schema)
-  const faqSchema = document.getElementById('faq-schema')
-  if (faqSchema) faqSchema.textContent = JSON.stringify(metadata.faqSchema)
   document
     .querySelector('meta[property="og:locale:alternate"]')
     ?.setAttribute('content', language === 'en' ? 'ko_KR' : 'en_GB')

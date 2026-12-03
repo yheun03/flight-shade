@@ -859,21 +859,6 @@ watch(language, () => {
               {{ error }}
             </p>
           </form>
-          <details id="flight-guide" class="flight-guide">
-            <summary>{{ t('guideTitle') }}</summary>
-            <p>{{ t('description') }}</p>
-            <dl class="guide-details">
-              <div v-for="[question, answer] in guideItems" :key="question">
-                <dt>{{ t(question) }}</dt>
-                <dd>{{ t(answer) }}</dd>
-              </div>
-            </dl>
-            <p class="flight-guide__sources">
-              {{ t('guideSources') }}:
-              <a href="https://github.com/mourner/suncalc/tree/v1.9.0">SunCalc 1.9.0</a>,
-              <a href="https://github.com/mwgg/Airports">Airports</a>
-            </p>
-          </details>
         </div>
         <div class="flight-panel__footer" :inert="isMobile && sheetState === 'collapsed'">
           <button class="primary-button flight-form__submit" type="submit" form="flight-form">
