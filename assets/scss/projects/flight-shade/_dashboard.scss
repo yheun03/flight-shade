@@ -564,8 +564,13 @@
   color: var(--text);
   background: var(--surface);
   &__elapsed {
+    flex: 0 0 18ch;
+    width: 18ch;
     color: var(--text-secondary);
     font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
   }
   &__player {
     display: flex;
@@ -591,6 +596,7 @@
   &__track {
     position: relative;
     flex: 1;
+    min-width: 0;
     height: 26px;
     > input {
       position: absolute;
