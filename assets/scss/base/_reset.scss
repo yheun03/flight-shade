@@ -9,9 +9,12 @@ body {
   overflow: hidden;
   background: var(--page);
   color: var(--text);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
 }
 button,
-input {
+input,
+select {
   font: inherit;
 }
 button,

@@ -3,7 +3,8 @@ export default {
   pageTitle: 'Flight Shade — Best Plane Seat for Sun, Shade, Sunrise & Sunset',
   description:
     'Enter your airports and local departure time to find the left or right window seat for shade, sunshine, sunrise or sunset. See the sun along your flight path and share a link to the same result.',
-  appHeading: 'Find a plane seat for shade, sun, sunrise or sunset',
+  appHeading: 'Which window seat should you choose?',
+  introSummary: 'Enter your flight to find a window seat for shade, sunshine, sunrise or sunset.',
   home: 'Flight Shade home',
   navigation: 'Main navigation',
   skip: 'Skip to flight settings',

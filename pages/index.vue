@@ -618,7 +618,10 @@ watch(language, () => {
   </header>
 
   <main class="dashboard">
-    <h1 class="sr-only">{{ t('appHeading') }}</h1>
+    <div class="dashboard__intro">
+      <h1>{{ t('appHeading') }}</h1>
+      <p>{{ t('introSummary') }}</p>
+    </div>
     <div class="workspace">
       <button
         v-if="sheetOpen"

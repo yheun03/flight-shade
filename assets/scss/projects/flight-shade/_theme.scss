@@ -38,5 +38,9 @@
   --tracking-tight: -0.03em;
   --line-height-heading: 1.2;
   --line-height-body: 1.8;
+  --font-size-body: 1rem;
+  --font-size-ui: 0.875rem;
+  --font-size-meta: 0.8125rem;
+  --font-size-title: clamp(1.5rem, 2.4vw, 2.25rem);
   --sheet-peek-height: 100px;
 }

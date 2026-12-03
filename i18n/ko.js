@@ -3,7 +3,8 @@ export default {
   pageTitle: 'Flight Shade — 비행기 햇빛·일출·일몰 좌석 추천',
   description:
     '출발·도착 공항과 현지 출발 시간을 입력하면 비행 중 태양 방향을 계산해 왼쪽·오른쪽 창가를 추천합니다. 그늘, 햇빛, 일출, 일몰 선호를 선택하고 같은 결과를 링크로 공유하세요.',
-  appHeading: '비행 그늘·햇빛·일출·일몰 좌석 추천',
+  appHeading: '비행기 창가, 어느 쪽에 앉을까요?',
+  introSummary: '항공편을 입력하면 태양의 방향에 맞는 창가 좌석을 추천합니다.',
   home: 'Flight Shade 홈',
   navigation: '주 메뉴',
   skip: '항공편 입력으로 건너뛰기',
