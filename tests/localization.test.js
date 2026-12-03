@@ -47,3 +47,24 @@ test('metadata links both actual locale pages and consolidates flight query URLs
     assert.ok(!metadataHead(language).includes('rel="canonical"'))
   }
 })
+
+test('FAQ structured data uses the same translated questions and answers as the visible guide', () => {
+  for (const language of ['ko', 'en']) {
+    const metadata = pageMetadata(language, 'https://example.com/flight-shade/')
+    assert.equal(metadata.faqSchema.inLanguage, language)
+    assert.equal(metadata.faqSchema.mainEntity.length, 5)
+    assert.equal(metadata.faqSchema['@id'], `${metadata.canonical}#flight-guide`)
+    for (const [index, key] of [
+      'guideTime',
+      'guideSides',
+      'guideRatio',
+      'guideEvents',
+      'guideAccuracy',
+    ].entries()) {
+      const item = metadata.faqSchema.mainEntity[index]
+      assert.equal(item.name, I18N_MESSAGES[language][key])
+      assert.equal(item.acceptedAnswer.text, I18N_MESSAGES[language][`${key}Answer`])
+    }
+    assert.ok(metadataHead(language).includes('id="faq-schema"'))
+  }
+})
