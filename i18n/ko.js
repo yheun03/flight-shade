@@ -14,7 +14,7 @@ export default {
   closeShare: '공유 닫기',
   autoApplyHint: '입력한 내용은 자동으로 반영됩니다.',
   localTimeHint: '출발 공항 현지 시간 기준: {zone}',
-  durationHint: '실제 항공편의 비행시간으로 수정할 수 있습니다.',
+  durationHint: '실제 비행시간을 입력해 주세요.',
   seatDirectionHint: '기수가 향하는 방향 기준',
   previousResultHint: '입력을 확인해 주세요. 아래는 마지막으로 계산한 항공편의 결과입니다.',
   routeSettings: '경로 설정',

@@ -11,6 +11,7 @@ import {
 } from 'vue'
 import {
   ArrowLeft,
+  ArrowLeftRight,
   ArrowRight,
   ArrowUp,
   ArrowDown,
@@ -742,7 +743,7 @@ watch(language, () => {
                 :title="t('swap')"
                 @click="swapAirports"
               >
-                <ArrowUpDown :size="16" />
+                <ArrowLeftRight :size="16" />
               </button>
               <FlightShadeAirportInput
                 id="to-airport"

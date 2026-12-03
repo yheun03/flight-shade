@@ -14,7 +14,7 @@ export default {
   closeShare: 'Close sharing',
   autoApplyHint: 'Results update as you change your flight.',
   localTimeHint: 'Departure airport local time: {zone}',
-  durationHint: 'You can adjust this to your actual flight duration.',
+  durationHint: 'Use your actual flight duration.',
   seatDirectionHint: 'When facing the direction of travel',
   previousResultHint: 'Check your inputs. The last valid flight result is shown below.',
   routeSettings: 'Flight settings',
