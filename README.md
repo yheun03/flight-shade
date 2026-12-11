@@ -121,17 +121,18 @@ https://yheun03.github.io/flight-shade/?from=ICN&to=KIX&date=2026-12-03&time=14%
 
 주요 공항만 초기 번들에 포함하고 전체 공항 데이터는 검색하거나 공유 주소의 공항을 복원할 때 불러옵니다. 지도는 별도 청크로 로드하며, 입력 갱신을 150ms로 모으고 시간과 선호 변경만으로 경로를 다시 그리지 않습니다.
 
-`npm test`는 계산, 이벤트 선호, 시간대, URL, 언어와 메타데이터를 검사합니다. `npm run check:build`는 언어별 HTML, 배포 경로, 구조화 데이터, sitemap과 초기 JavaScript 250kB 예산을 검사합니다.
+`npm test`는 계산, 이벤트 선호, 시간대, URL, 언어, 메타데이터와 공항 데이터 로딩을 검사합니다. `npm run check:build`는 언어별 HTML, 배포 경로, 구조화 데이터, sitemap과 초기 JavaScript 250kB 예산을 검사합니다.
 
 ## 프로젝트 구조
 
 ```text
-app.vue, main.js                   앱과 스타일 진입점
+App.vue, main.js                   앱과 스타일 진입점
 pages/index.vue                    입력, 좌석 추천, 타임라인, 공유
-layouts/default.vue                화면 외곽
+layouts/AppLayout.vue             화면 외곽
 components/projects/flight-shade/   공항 입력, 지도, 항공기 아이콘
 assets/scss/                       abstract/base/layout/projects
 assets/data/                       공항 데이터와 한국어 표기
+composables/feature/useAirports.js  공항 목록, 검색용 가공과 지연 로딩
 utils/geo.js                       거리와 대권 경로
 utils/flight.js                    태양 계산, 시간대, 공유 URL
 utils/share-image.js               공유 카드 PNG 생성

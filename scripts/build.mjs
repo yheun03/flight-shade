@@ -13,7 +13,7 @@ const server = await createServer({
   appType: 'custom',
 })
 try {
-  const { default: App } = await server.ssrLoadModule('/app.vue')
+  const { default: App } = await server.ssrLoadModule('/App.vue')
   const template = await readFile('dist/index.html', 'utf8')
   const siteUrl = JSON.parse(server.config.define['import.meta.env.VITE_SITE_URL'])
   for (const language of ['ko', 'en']) {

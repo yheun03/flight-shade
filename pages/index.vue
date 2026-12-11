@@ -35,11 +35,9 @@ import {
   Sunset,
   X,
 } from '@lucide/vue'
-import FlightShadeAircraftIcon from '~/components/projects/flight-shade/FlightShadeAircraftIcon.vue'
-import FlightShadeAirportInput from '~/components/projects/flight-shade/FlightShadeAirportInput.vue'
-import featuredAirports from '~/assets/data/featured-airports.js'
-import airportDataUrl from '~/assets/data/airports.json?url'
-import { airportLabels } from '~/assets/data/airport-labels.js'
+import AppFlightShadeAircraftIcon from '~/components/projects/flight-shade/AppFlightShadeAircraftIcon.vue'
+import AppFlightShadeAirportInput from '~/components/projects/flight-shade/AppFlightShadeAirportInput.vue'
+import { useAirports } from '~/composables/feature/useAirports.js'
 import { I18N_MESSAGES, languageFromPath, languagePath, translate } from '~/i18n/index.js'
 import { estimateDuration } from '~/utils/geo.js'
 import {
@@ -54,8 +52,8 @@ import {
 import { createShareImage } from '~/utils/share-image.js'
 import { updatePageMetadata } from '~/utils/metadata.js'
 
-const FlightShadeMap = defineAsyncComponent(
-  () => import('~/components/projects/flight-shade/FlightShadeMap.vue'),
+const AppFlightShadeMap = defineAsyncComponent(
+  () => import('~/components/projects/flight-shade/AppFlightShadeMap.vue'),
 )
 const props = defineProps({ initialLanguage: { type: String, default: 'ko' } })
 const language = ref(props.initialLanguage)
@@ -67,52 +65,7 @@ const city = (airport) =>
 const clock = (date, zone) => formatTime(date, zone, language.value)
 const durationText = (minutes) => formatDuration(minutes, language.value)
 
-function prepareAirports(data) {
-  return data.map((airport) => {
-    const [cityLabel, nameLabel] = airportLabels[airport.code] || [
-      airport.city || airport.name,
-      airport.name,
-    ]
-    return {
-      ...airport,
-      cityLabel,
-      nameLabel,
-      search:
-        `${airport.code} ${airport.name} ${airport.city} ${cityLabel} ${nameLabel}`.toLowerCase(),
-    }
-  })
-}
-const airports = shallowRef(prepareAirports(featuredAirports))
-const airportIndex = computed(
-  () => new Map(airports.value.map((airport) => [airport.code, airport])),
-)
-const findAirport = (code) => airportIndex.value.get(code.trim().toUpperCase())
-const airportLoading = ref(false)
-const airportLoadError = ref(false)
-let airportRequest,
-  airportsLoaded = false
-async function loadAirports() {
-  if (airportsLoaded) return true
-  if (airportRequest) return airportRequest
-  airportLoading.value = true
-  airportLoadError.value = false
-  airportRequest = (async () => {
-    try {
-      const response = await fetch(airportDataUrl, { cache: 'force-cache' })
-      if (!response.ok) throw new Error('Airport request failed')
-      airports.value = prepareAirports(await response.json())
-      airportsLoaded = true
-      return true
-    } catch {
-      airportLoadError.value = true
-      return false
-    } finally {
-      airportLoading.value = false
-      airportRequest = null
-    }
-  })()
-  return airportRequest
-}
+const { airports, findAirport, airportLoading, airportLoadError, loadAirports } = useAirports()
 
 const from = ref('ICN'),
   to = ref('KIX')
@@ -666,7 +619,7 @@ watch(language, () => {
   }}</a>
   <header class="header" :inert="sheetOpen">
     <a class="wordmark" :href="homeUrl" :aria-label="t('home')"
-      ><span class="wordmark__icon"><FlightShadeAircraftIcon /></span>flight<span>shade</span
+      ><span class="wordmark__icon"><AppFlightShadeAircraftIcon /></span>flight<span>shade</span
       ><span class="wordmark__dot">.</span></a
     >
     <nav class="header__nav" :aria-label="t('navigation')">
@@ -785,7 +738,7 @@ watch(language, () => {
             <h2>{{ t('routeSettings') }}</h2>
             <p class="flight-form__hint">{{ t('autoApplyHint') }}</p>
             <div class="flight-form__airports">
-              <FlightShadeAirportInput
+              <AppFlightShadeAirportInput
                 id="from-airport"
                 v-model="from"
                 :label="t('from')"
@@ -808,7 +761,7 @@ watch(language, () => {
               >
                 <ArrowLeftRight :size="16" />
               </button>
-              <FlightShadeAirportInput
+              <AppFlightShadeAirportInput
                 id="to-airport"
                 v-model="to"
                 :label="t('to')"
@@ -951,7 +904,7 @@ watch(language, () => {
         :inert="sheetOpen"
       >
         <div class="flight-view__map-area">
-          <FlightShadeMap
+          <AppFlightShadeMap
             v-if="mapReady"
             :language="language"
             :flight="flight"
@@ -1011,7 +964,7 @@ watch(language, () => {
                   />{{ t('left') }}</b
                 >
               </div>
-              <FlightShadeAircraftIcon class="seat-diagram__plane" />
+              <AppFlightShadeAircraftIcon class="seat-diagram__plane" />
               <div
                 class="seat-diagram__side"
                 :class="{

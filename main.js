@@ -1,5 +1,5 @@
 import { createApp, createSSRApp } from 'vue'
-import App from './app.vue'
+import App from './App.vue'
 import './assets/scss/main.scss'
 import { languageFromPath } from './i18n/index.js'
 

@@ -1,11 +1,11 @@
 <script setup>
-import DefaultLayout from '~/layouts/default.vue'
+import AppLayout from '~/layouts/AppLayout.vue'
 import FlightShadePage from '~/pages/index.vue'
 defineProps({ initialLanguage: { type: String, default: 'ko' } })
 </script>
 
 <template>
-  <DefaultLayout>
+  <AppLayout>
     <FlightShadePage :initial-language="initialLanguage" />
-  </DefaultLayout>
+  </AppLayout>
 </template>
