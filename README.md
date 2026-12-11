@@ -38,7 +38,7 @@
 - 타임라인은 낮을 골드, 밤을 네이비로 표시합니다. 일출 마커는 하늘색, 일몰 마커는 주황색이며 선택하면 해당 시점으로 이동합니다.
 - 경과 시간은 고정 너비에 우측 정렬하여 재생 중 타임라인 길이를 유지합니다. 이벤트 시각은 출발 공항의 현지 시간 기준입니다.
 
-디자인은 [포트폴리오](https://yheun03.github.io/)의 블루 `#2354d8`, 배경 `#f5f5f5`, 본문색 `#222a35`, 경계선 `#d1d6db`와 14px 및 18px 모서리 토큰을 사용합니다. Arial, Pretendard와 시스템 고정폭 글꼴을 사용하며, 지도는 회색 바탕에 블루 경로를 표시합니다.
+디자인은 `CLAUDE.md`의 포트폴리오 기반 규격을 적용합니다. 본문은 Pretendard Variable, 주요 행동은 차콜 버튼과 블루 hover, 입력은 사각형, 카드와 모달은 18px 모서리를 사용합니다. 라이트, 다크, 시스템 테마를 지원하며 선택은 `ui:theme`에 저장합니다. 워드마크와 파비콘의 빨간 점은 두 테마에서 `#ff4500`을 유지합니다. 글꼴은 자체 호스팅한 서브셋을 `font-display: optional`로 제공하고 데이터 절약 및 느린 연결에서는 시스템 글꼴로 전환합니다.
 
 ## 결과 이미지 공유
 
@@ -69,6 +69,15 @@ npm run build
 npm run preview
 ```
 
+### 브라우저 검사
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+실제 GitHub Pages 정적 출력으로 360, 640, 768, 900, 1024, 1280, 1920px의 라이트와 다크 화면, PNG 공유, 언어 및 방문 기록, 공항 검색 재시도와 테마 저장을 검사합니다. 지도 동작 검사는 외부 타일 서비스 상태의 영향을 받지 않도록 타일 응답을 고정합니다.
+
 ### GitHub Pages 배포
 
 서비스 주소는 [yheun03.github.io/flight-shade](https://yheun03.github.io/flight-shade/)입니다. `build:pages`가 Nuxt의 baseURL과 공개 사이트 주소를 지정하고 `.output/public/`에 정적 파일을 생성합니다.
@@ -81,9 +90,8 @@ npm run preview
 ```sh
 npm run build:pages
 npm run check:build
-# 정적 출력: .output/public/
-# 개발 환경에서 배포 경로 확인
-NUXT_APP_BASE_URL=/flight-shade/ npm run dev
+npm run preview:pages
+# http://127.0.0.1:4173/flight-shade/
 ```
 
 `npm run deploy`는 `gh-pages` 브랜치에 직접 배포하는 대안입니다. 이 경우 Pages 소스를 **Deploy from a branch → gh-pages / (root)**로 설정하고 Git push 인증을 준비해야 합니다. Actions 배포와 직접 배포 중 한 방식을 선택하세요.
@@ -123,7 +131,7 @@ https://yheun03.github.io/flight-shade/?from=ICN&to=KIX&date=2026-12-03&time=14%
 
 키보드 조작, combobox 상태, 입력 오류 연결, 결과 갱신 알림, 포커스 표시, 모바일 시트의 포커스 제한과 복귀, 고대비 및 reduced-motion 스타일을 제공합니다. 브라우저 기본 날짜와 시간 선택기의 언어는 기기 설정을 따릅니다.
 
-주요 공항만 초기 번들에 포함하고 전체 공항 데이터는 검색하거나 공유 주소의 공항을 복원할 때 불러옵니다. 지도는 별도 청크로 로드하며, 입력 갱신을 150ms로 모으고 시간과 선호 변경만으로 경로를 다시 그리지 않습니다.
+주요 공항만 초기 번들에 포함하고 전체 공항 데이터는 검색하거나 공유 주소의 공항을 복원할 때 불러옵니다. 지도와 PNG 생성 코드는 사용할 때 별도 청크로 로드하며, 입력 갱신을 150ms로 모으고 시간과 선호 변경만으로 경로를 다시 그리지 않습니다.
 
 `npm test`는 계산, 이벤트 선호, 시간대, URL, 언어, 메타데이터와 공항 데이터 로딩을 검사합니다. `npm run check:build`는 언어별 HTML, 배포 경로, 구조화 데이터, sitemap과 초기 JavaScript 300kB 예산을 검사합니다. Nuxt 라우터와 hydration 런타임을 포함하도록 기존 Vite의 250kB 예산을 300kB로 조정했으며, prefetch로 분리된 지도 청크는 초기 실행량에 포함하지 않습니다.
 
@@ -131,9 +139,12 @@ https://yheun03.github.io/flight-shade/?from=ICN&to=KIX&date=2026-12-03&time=14%
 
 ```text
 app/app.vue                       NuxtLayout과 NuxtPage
-app/pages/index.vue               입력, 좌석 추천, 타임라인, 공유
+app/pages/index.vue, en.vue        한국어와 영어 Nuxt 라우트
 app/layouts/default.vue           화면 외곽
-app/components/pages/index/       공항 입력, 클라이언트 지도, 항공기 아이콘
+app/components/pages/index/       대시보드, 공항 입력, 클라이언트 지도
+app/components/common/            버튼, 로고와 테마 선택
+app/store/ui/theme.ts              테마 선택과 실제 모드
+app/plugins/theme.client.ts        저장소와 시스템 테마 연결
 app/composables/feature/          공항 목록과 지연 로딩
 app/assets/                      SCSS와 초기 공항 데이터
 app/types/                       공항, 비행 결과와 태양 위치 타입
@@ -144,6 +155,7 @@ server/routes/                   robots.txt와 sitemap.xml
 nuxt.config.ts                   Nuxt 설정과 정적 경로
 scripts/                         정적 빌드 결과 검사
 tests/unit/                      계산, 언어, 배포와 공항 로딩 검사
+tests/e2e/                       화면 경계, 테마, 검색과 공유 검사
 ```
 
 ## 데이터와 참고
@@ -152,6 +164,7 @@ tests/unit/                      계산, 언어, 배포와 공항 로딩 검사
 - 화면 경험 참고: [FlightSide](https://flightside.app/)
 - 프로젝트 구조 참고: [planearby](https://github.com/yheun03/planearby)
 - 공항: [mwgg/Airports](https://github.com/mwgg/Airports), 2026-11-06 다운로드. 유효한 IATA 코드, 좌표와 IANA 시간대를 가진 7,917개 항목. [MIT 라이선스](public/licenses/airports-MIT.txt)
+- 글꼴과 워드마크: [Pretendard](https://github.com/orioncactus/pretendard), [SIL Open Font License](public/licenses/pretendard-OFL.txt)
 - 아이콘: [Lucide](https://lucide.dev/), [ISC 라이선스](public/licenses/lucide-ISC.txt)
 - 태양 위치: [SunCalc 1.9.0](https://github.com/mourner/suncalc/tree/v1.9.0), BSD-2-Clause
 - 지도: [Leaflet](https://leafletjs.com/), [OpenStreetMap](https://www.openstreetmap.org/copyright), [타일 이용 정책](https://operations.osmfoundation.org/policies/tiles/)

@@ -1,54 +1,27 @@
-@use '../../abstract' as *;
-
 :root {
-  font-family: $font-sans;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  color-scheme: light;
-
-  // Reference: https://yheun03.github.io/ (2026-12-03)
-  --page: #f5f5f5;
-  --surface: #fff;
-  --surface-subtle: #e8ecf1;
-  --text: #222a35;
-  --text-heading: #152339;
-  --text-secondary: #566273;
-  --text-muted: #566273;
-  --border: #d1d6db;
-  --divider: #bfc7d1;
-  --accent: #2354d8;
-  --accent-hover: #0040cc;
-  --accent-soft: #edf2ff;
-  --signal: #f12810;
-  --sun: #a65b13;
-  --sun-soft: #fff3e5;
+  // Map tiles keep their light imagery in both themes.
+  --map-route: #2354d8;
+  --map-sun: #b45309;
+  --map-night: #47515f;
+  --sun: var(--color-warning);
+  --sun-soft: var(--color-warning-soft);
   --timeline-day: #a67c12;
   --timeline-night: #26364d;
-  --timeline-sunrise: #1b629e;
-  --timeline-sunrise-soft: #eaf5ff;
-  --timeline-sunrise-hover: #d6ebff;
-  --timeline-sunset: #9b431d;
-  --timeline-sunset-soft: #fff0e8;
-  --timeline-sunset-hover: #ffe0ce;
-  --radius-control: 14px;
-  --radius-card: 18px;
-  --space-1: 4px;
-  --space-2: 6px;
-  --space-3: 8px;
-  --space-4: 10px;
-  --space-5: 13px;
-  --space-6: 16px;
-  --space-7: 19px;
-  --space-fluid-md: clamp(16px, 2.4vw, 30px);
-  --space-fluid-lg: clamp(22px, 4vw, 48px);
-  --tracking-heading: -0.02em;
-  --tracking-tight: -0.03em;
-  --line-height-heading: 1.2;
-  --line-height-body: 1.8;
-  --font-size-body: 1rem;
-  --font-size-ui: 0.875rem;
-  --font-size-meta: 0.8125rem;
-  --font-size-title: clamp(1.5rem, 2.4vw, 2.25rem);
+  --timeline-sunrise: var(--color-info);
+  --timeline-sunrise-soft: var(--color-info-soft);
+  --timeline-sunrise-hover: var(--color-primary-soft);
+  --timeline-sunset: var(--color-warning);
+  --timeline-sunset-soft: var(--color-warning-soft);
+  --timeline-sunset-hover: var(--color-warning-soft);
+  --radius-control: 0;
+  --radius-card: var(--radius-lg);
+  --font-size-body: var(--font-size-body-1);
+  --font-size-ui: var(--font-size-xs);
+  --font-size-meta: var(--font-size-xs);
+  --space-fluid-lg: var(--page-pad-x);
   --sheet-peek-height: 100px;
+}
+:root[data-theme='dark'] {
+  --timeline-day: #f3c96a;
+  --timeline-night: #626f86;
 }

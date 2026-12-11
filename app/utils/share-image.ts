@@ -8,7 +8,7 @@ interface ShareImageOptions {
   duration: string
   events: string[]
   icons: { plane: SVGElement | null; seat: SVGElement | null }
-  colors: { accent: string; footer: string; text?: string }
+  colors: { accent: string; footer: string; text?: string; border?: string }
   fonts: { body: string; mono: string }
 }
 // Draw the boarding pass at 1080px without capturing the page or loading remote images.
@@ -59,7 +59,7 @@ export async function createShareImage({
   ) {
     context.textAlign = align
     context.textBaseline = 'top'
-    context.fillStyle = '#fff'
+    context.fillStyle = colors.text || '#ffffff'
     let fittedSize = size
     do {
       context.font = `${weight} ${fittedSize}px ${mono ? fonts.mono : fonts.body}`
@@ -72,7 +72,7 @@ export async function createShareImage({
     if (!svg) return
     const source = svg.cloneNode(true) as SVGElement
     source.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-    source.setAttribute('style', 'color: #fff')
+    source.setAttribute('style', `color: ${colors.text || '#ffffff'}`)
     const image = new Image()
     image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(source))}`
     await image.decode()
@@ -92,7 +92,7 @@ export async function createShareImage({
   await icon(icons.seat, 374, 118, 20)
   events.forEach((event, index) => text(event, 26, 153 + index * 22, 12, 368))
 
-  context.strokeStyle = '#ffffff40'
+  context.strokeStyle = colors.border || '#ffffff40'
   context.setLineDash([2, 2])
   context.beginPath()
   context.moveTo(0, height - 60)

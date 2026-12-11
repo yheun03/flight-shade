@@ -35,6 +35,10 @@ jobs:
         run: npm run build:pages
       - name: Verify localized static pages
         run: npm run check:build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test static site in browser
+        run: npm run test:e2e
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload build

@@ -5,83 +5,84 @@
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
-  height: 80px;
-  padding: 0 var(--space-fluid-lg);
-  border-bottom: 1px solid var(--border);
+  min-height: var(--layout-header-height);
+  gap: 28px;
+  padding: 16px 5%;
+  border-bottom: 1px solid var(--color-border);
   &__nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: var(--space-6);
   }
   &__nav > button {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    @include flex-center;
+    min-width: 44px;
     min-height: 44px;
-    padding: 0 10px;
     background: transparent;
-    font-size: 12px;
   }
 }
 .wordmark {
+  display: inline-flex;
+  color: var(--brand-wordmark-color);
+}
+.language-switch {
   display: flex;
   align-items: center;
-  font-family: $font-sans;
-  color: var(--accent);
-  font-size: 30px;
-  font-weight: 650;
-  letter-spacing: -1.5px;
-  > span:not(.wordmark__icon, .wordmark__dot) {
-    margin-left: 4px;
-    font-weight: 400;
-  }
-  &__icon {
-    @include flex-center;
-    margin-right: 11px;
-    width: 28px;
-    height: 34px;
-    color: var(--accent);
-    > svg {
-      width: 29px;
-      height: 29px;
-      transform: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  > button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    &[aria-pressed='true'] {
+      color: var(--color-text-heading);
+      font-weight: var(--font-weight-bold);
+    }
+    &:hover {
+      color: var(--color-primary);
     }
   }
-  &__dot {
-    color: var(--signal);
-  }
+}
+.theme-select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
 }
 .dashboard {
   display: flex;
-  flex-direction: column;
   flex: 1;
+  flex-direction: column;
   min-height: 0;
   width: 100%;
-  max-width: 1920px;
-  margin: 0 auto;
-  padding: var(--space-fluid-md) var(--space-fluid-lg);
+  padding: var(--space-fluid-md) 5%;
   &__intro {
     flex-shrink: 0;
     margin-bottom: var(--space-fluid-md);
     h1 {
-      color: var(--accent);
-      font-size: var(--font-size-title);
-      font-weight: 650;
-      line-height: var(--line-height-heading);
-      letter-spacing: var(--tracking-tight);
+      color: var(--color-text-heading);
+      font-size: var(--page-title-size);
+      font-weight: var(--font-weight-regular);
+      line-height: var(--line-height-page-title);
+      letter-spacing: var(--tracking-page-title);
       text-wrap: balance;
     }
     p {
       margin-top: var(--space-3);
-      color: var(--text-secondary);
-      font-size: var(--font-size-ui);
-      line-height: 1.6;
+      color: var(--color-text-muted);
+      font-size: var(--font-size-body-1);
     }
   }
 }
 .workspace {
   display: grid;
-  grid-template-columns: 460px minmax(0, 1fr);
+  grid-template-columns: clamp(340px, 33vw, 460px) minmax(0, 1fr);
   flex: 1;
   min-height: 0;
   gap: var(--space-fluid-md);
@@ -91,21 +92,20 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
   &__body {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: var(--divider) transparent;
   }
   &__footer {
     flex-shrink: 0;
-    padding: 17px 22px;
-    border-top: 1px solid var(--border);
+    padding: var(--space-6) 24px;
+    border-top: 1px solid var(--color-border);
   }
   &__handle,
   &__summary {
@@ -116,112 +116,117 @@
   display: none;
 }
 .flight-form {
-  padding: 28px 24px 24px;
+  padding: 24px;
   h2 {
-    color: var(--text-heading);
-    font-size: 28px;
-    font-weight: 650;
-    letter-spacing: var(--tracking-heading);
+    font-size: var(--font-size-display-6);
+    font-weight: var(--font-weight-regular);
   }
   &__airports {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
-    align-items: stretch;
-    gap: 6px;
-    margin-top: 16px;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
   }
   &__swap {
     @include flex-center;
+    align-self: center;
     width: 44px;
     height: 44px;
-    align-self: center;
-    margin: 30px 0 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: var(--surface);
-    color: var(--text-secondary);
-    &:hover {
-      background: var(--accent-soft);
-    }
+    margin-top: 32px;
+    border: 1px solid var(--color-control-border);
+    background: transparent;
+  }
+  &__swap:hover {
+    background: var(--color-primary-soft);
   }
   &__rule {
-    margin: 22px 0 19px;
-    border-top: 1px solid var(--border);
+    margin-block: 24px;
+    border-top: 1px solid var(--color-border);
   }
   &__dates {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 10px;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+    gap: var(--space-3);
   }
-  &__duration {
-    margin-top: 20px;
+  &__duration,
+  &__preference {
+    margin-top: var(--space-6);
   }
   &__submit {
-    margin-top: 0;
+    display: flex;
     justify-content: center;
-    gap: 10px;
-    > svg:last-child {
-      margin-left: auto;
-    }
+    width: 100%;
+  }
+  &__submit > svg:last-child {
+    margin-left: auto;
+  }
+  &__hint {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-body);
   }
 }
 .airport-field {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   &__control {
+    position: relative;
     display: flex;
+    flex: 1;
     align-items: center;
-    gap: 10px;
-    min-height: 72px;
+    min-height: 100px;
+    gap: var(--space-1);
     padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: var(--surface);
-    > svg {
-      color: var(--text-muted);
+    border: 1px solid var(--color-control-border);
+    background: var(--color-surface);
+    > svg:first-child {
+      display: none;
     }
     > svg:last-child {
-      margin-left: auto;
-      width: 13px;
+      position: absolute;
+      top: 16px;
+      right: 8px;
+      color: var(--color-text-muted);
     }
     &.is-open,
     &:focus-within {
-      border-color: var(--accent);
-      background: var(--surface);
-      outline: 1px solid var(--accent);
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
     }
   }
   &__value {
     flex: 1;
     min-width: 0;
-    > input {
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      color: var(--text);
-      font-family: $font-mono;
-      font-size: 25px;
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: 0.5px;
-      &::placeholder {
-        font-family: $font-sans;
-        font-size: 13px;
-        font-weight: 400;
-        letter-spacing: 0;
-        color: var(--text-muted);
-      }
+  }
+  &__value > input {
+    display: block;
+    width: 100%;
+    padding: 0 18px 0 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 1.5rem;
+    line-height: var(--line-height-ui);
+    &::placeholder {
+      font-size: 1rem;
     }
+  }
+  &__description {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-title);
+    overflow-wrap: anywhere;
     > span {
       display: block;
-      overflow: hidden;
-      margin-top: 5px;
-      color: var(--text-secondary);
-      font-size: 12px;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+    }
+    &.is-searching {
+      visibility: hidden;
     }
   }
   &__options {
@@ -233,131 +238,125 @@
     overflow: auto;
     overscroll-behavior: contain;
     margin: 0;
-    padding: 4px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: var(--surface);
+    padding: var(--space-1);
+    border: 1px solid var(--color-control-border);
+    background: var(--color-surface);
     list-style: none;
-    box-shadow: 0 8px 18px #191f281a;
+    box-shadow: var(--shadow-overlay);
     > li {
       display: flex;
       align-items: center;
-      gap: 11px;
       min-height: 48px;
-      padding: 9px;
+      gap: var(--space-3);
+      padding: 8px 12px;
       cursor: pointer;
       > b {
-        min-width: 33px;
-        color: var(--accent);
-        font-size: 15px;
-        font-weight: 500;
+        color: var(--color-primary);
+        font-size: 1rem;
       }
       > span {
         flex: 1;
         min-width: 0;
-        font-size: 13px;
-        white-space: normal;
+        font-size: var(--font-size-xs);
         overflow-wrap: anywhere;
-        > small {
-          display: block;
-          margin-top: 3px;
-          color: var(--text-secondary);
-          font-size: 12px;
-          white-space: normal;
-          overflow-wrap: anywhere;
-        }
+      }
+      small {
+        display: block;
+        color: var(--color-text-muted);
+        font-size: inherit;
       }
       &:hover,
       &.is-active {
-        background: var(--accent-soft);
+        background: var(--color-primary-soft);
       }
     }
   }
   &__empty {
-    color: var(--text-secondary);
-    font-size: 12px;
-    line-height: 1.7;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
   }
+}
+.field {
+  min-width: 0;
 }
 .field__control {
   display: flex;
   align-items: center;
-  height: 44px;
-  padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--surface);
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-control-border);
+  background: var(--color-surface);
   &:focus-within {
-    outline: 1px solid var(--accent);
-    border-color: var(--accent);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
-  > input {
+  > input,
+  > select {
     width: 100%;
-    height: 100%;
+    min-width: 0;
     padding: 0;
     border: 0;
     outline: 0;
+    color: var(--color-text);
     background: transparent;
-    color: var(--text);
-    font-family: $font-mono;
-    font-size: 14px;
-    font-weight: 500;
-    &::-webkit-calendar-picker-indicator {
-      width: 13px;
-      padding: 0;
-      margin-left: 3px;
-      opacity: 0.6;
-      cursor: pointer;
-    }
+    font-size: 1rem;
   }
 }
 .duration-input {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 13px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--text-secondary);
+  min-height: 44px;
+  gap: var(--space-3);
+  padding: 8px 12px;
+  border: 1px solid var(--color-control-border);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
   &:focus-within {
-    outline: 1px solid var(--accent);
-    border-color: var(--accent);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
   > input {
-    width: 36px;
+    width: 40px;
     padding: 0;
     border: 0;
     outline: 0;
+    color: var(--color-text);
     background: transparent;
-    color: var(--text);
-    font-family: $font-mono;
-    font-size: 16px;
-    font-weight: 500;
+    font-size: 1rem;
     text-align: center;
     appearance: textfield;
-    &::-webkit-inner-spin-button,
-    &::-webkit-outer-spin-button {
-      appearance: none;
-      margin: 0;
-    }
-  }
-  > span {
-    font-size: 12px;
   }
   > input:nth-of-type(2) {
     margin-left: auto;
   }
+  > input::-webkit-inner-spin-button,
+  > input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  > span {
+    font-size: var(--font-size-xs);
+  }
+}
+.airport-field__control:has([aria-invalid='true']),
+.field__control:has([aria-invalid='true']),
+.duration-input:has([aria-invalid='true']) {
+  border-color: var(--color-danger);
 }
 .form-error {
+  margin-top: var(--space-6);
   padding: 12px;
-  margin-top: 15px;
-  border-left: 2px solid var(--sun);
-  color: var(--sun);
-  background: var(--sun-soft);
-  font-size: 12px;
-  line-height: 1.7;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  font-size: var(--font-size-xs);
+  > button {
+    min-height: 44px;
+    padding: var(--space-3);
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+  }
 }
 .flight-view {
   display: flex;
@@ -365,35 +364,47 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
   &__map-area {
     position: relative;
     flex: 1;
-    min-height: 0;
+    min-height: 480px;
   }
   &__live {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     position: absolute;
     z-index: 500;
     bottom: 20px;
     left: 20px;
-    max-width: calc(100% - 88px);
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    color: var(--text);
-    background: var(--surface);
-    font-size: 12px;
-    > .mono {
-      padding-left: 9px;
-      border-left: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 12px;
+    display: flex;
+    align-items: center;
+    max-width: calc(100% - 190px);
+    gap: var(--space-3);
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    font-size: var(--font-size-xs);
+    > span:first-of-type {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
+    > .mono {
+      padding-left: var(--space-3);
+      border-left: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      white-space: nowrap;
+    }
+  }
+  &__loading {
+    position: absolute;
+    inset: 0;
+    z-index: 600;
+    @include flex-center;
+    color: var(--color-text);
+    background: var(--color-surface);
   }
 }
 .seat-card {
@@ -402,326 +413,320 @@
   top: 20px;
   right: 20px;
   width: 300px;
-  padding: 17px 20px 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  color: var(--text);
-  background: var(--surface);
+  padding: 20px 20px 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
   h2 {
     display: flex;
     align-items: center;
-    gap: 7px;
-    margin-top: 0;
-    color: var(--accent);
-    font-size: 32px;
-    font-weight: 650;
-    line-height: 1.3;
-    letter-spacing: var(--tracking-tight);
+    gap: var(--space-3);
+    color: var(--color-text-heading);
+    font-size: var(--font-size-display-6);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-title);
   }
-  &--either h2 {
-    font-size: 27px;
+  &__notice {
+    margin-bottom: var(--space-3);
+    color: var(--color-warning);
+    font-size: var(--font-size-xs);
+  }
+  &__events {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  &__events > button {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: var(--space-1);
+    padding: 8px;
+    border: 1px solid var(--color-warning);
+    color: var(--color-warning);
+    background: var(--color-warning-soft);
+    font-size: var(--font-size-xs);
+  }
+  &__events > button:hover {
+    border-color: var(--color-text);
   }
   &__stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-    padding: 15px 0 14px;
-    border-top: 1px solid var(--border);
+    gap: var(--space-1);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-border);
     > div {
       display: flex;
       flex-direction: column;
-      min-width: 0;
-      gap: 7px;
       align-items: center;
-      > span {
-        display: flex;
-        align-items: center;
-        gap: 3px;
-        color: var(--text-secondary);
-        font-size: 12px;
-        white-space: normal;
-        text-align: center;
-        > svg {
-          display: none;
-        }
-      }
-      > b {
-        color: var(--accent);
-        font-size: 26px;
-        font-weight: 500;
-        letter-spacing: -1px;
-        line-height: 1;
-        > small {
-          margin-left: 2px;
-          color: var(--text-secondary);
-          font-size: 12px;
-        }
-      }
+      min-width: 0;
+      gap: var(--space-3);
+      text-align: center;
+    }
+    > div > span {
+      display: flex;
+      align-items: center;
+      min-height: 2.6em;
+      color: var(--color-text-muted);
+      font-size: var(--font-size-xs);
+      line-height: var(--line-height-ui);
+    }
+    > div > span > svg {
+      display: none;
+    }
+    > div > b {
+      color: var(--color-primary);
+      font-size: 1.625rem;
+      font-weight: var(--font-weight-regular);
+      line-height: var(--line-height-ui);
+    }
+    small {
+      margin-left: 2px;
+      color: var(--color-text-muted);
+      font-size: var(--font-size-xs);
     }
   }
   &__actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    padding: 12px 0;
-    border-top: 1px solid var(--border);
-    > button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-control);
-      color: var(--text-secondary);
-      background: transparent;
-      font-size: 12px;
-      &:last-child {
-        border-color: var(--accent);
-        color: #fff;
-        background: var(--accent);
-      }
-      &:hover {
-        background: var(--accent-soft);
-      }
-      &:last-child:hover {
-        background: var(--accent-hover);
-      }
-    }
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+  &__actions > .base-button {
+    padding-inline: var(--space-3);
+  }
+  &:has(.seat-card__notice) .seat-card__stats {
+    display: none;
   }
 }
 .seat-diagram {
-  @include flex-center;
   position: relative;
-  gap: 7px;
+  @include flex-center;
   height: 114px;
-  padding-top: 11px;
+  gap: var(--space-3);
   &__plane {
     width: 76px;
     height: 76px;
-    color: var(--text-muted);
+    color: var(--color-text-muted);
   }
   &__side {
     display: grid;
     grid-template-columns: 8px 8px;
-    gap: 4px;
     width: 26px;
-    padding-top: 6px;
+    gap: var(--space-1);
     > span {
       width: 8px;
       height: 10px;
-      border: 1px solid var(--border);
-      border-radius: 1px;
-      background: var(--surface-subtle);
-      &:nth-child(5) {
-        grid-column: 1;
-      }
+      border: 1px solid var(--color-border);
+      background: var(--gallery-bg-elevated);
+    }
+    > span:nth-child(5) {
+      grid-column: 1;
     }
     > b {
       position: relative;
       left: -11px;
       grid-column: 1 / -1;
-      width: 45px;
-      padding: 3px 0;
-      margin-top: 3px;
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 45px;
       gap: 2px;
-      text-align: center;
-      white-space: nowrap;
+      margin-top: var(--space-1);
+      color: var(--color-text-muted);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-regular);
     }
-    &.is-recommended {
-      > span {
-        border-color: var(--accent);
-        background: var(--accent);
-      }
-      > b {
-        color: var(--accent);
-        background: var(--accent-soft);
-      }
+    &.is-recommended > span {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+    }
+    &.is-recommended > b {
+      color: var(--color-primary);
+      background: var(--color-primary-soft);
     }
   }
   &__sun {
     position: absolute;
     top: 42px;
-    color: var(--sun);
-    &--right {
-      right: 9px;
-    }
-    &--left {
-      left: 9px;
-    }
+    color: var(--color-warning);
+  }
+  &__sun--left {
+    left: 9px;
+  }
+  &__sun--right {
+    right: 9px;
   }
 }
 .flight-timeline {
   flex-shrink: 0;
-  padding: 16px 22px 13px;
-  border-top: 1px solid var(--border);
-  color: var(--text);
-  background: var(--surface);
-  &__elapsed {
-    flex: 0 0 18ch;
-    width: 18ch;
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-    white-space: nowrap;
-  }
+  padding: 16px 22px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
   &__player {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 9px 0 11px;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+  &__player--events {
+    padding-top: 44px;
   }
   &__play {
     @include flex-center;
-    width: 32px;
-    height: 30px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    color: var(--accent);
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-control-border);
+    color: var(--color-primary);
     background: transparent;
-    > svg {
-      width: 12px;
-    }
-    &:hover {
-      background: var(--accent-soft);
-    }
+  }
+  &__play:hover {
+    background: var(--color-primary-soft);
+  }
+  &__elapsed {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
   }
   &__track {
     position: relative;
     flex: 1;
     min-width: 0;
-    height: 26px;
-    > input {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 26px;
-      margin: 0;
-      appearance: none;
+    height: 44px;
+  }
+  &__track > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: ew-resize;
+    &::-webkit-slider-runnable-track {
+      height: 4px;
       background: transparent;
-      cursor: ew-resize;
-      &::-webkit-slider-runnable-track {
-        height: 4px;
-        background: transparent;
-      }
-      &::-moz-range-track {
-        height: 4px;
-        background: transparent;
-      }
-      &::-webkit-slider-thumb {
-        width: 14px;
-        height: 14px;
-        margin-top: -5px;
-        appearance: none;
-        border: 2px solid var(--surface);
-        border-radius: 50%;
-        background: var(--accent);
-      }
-      &::-moz-range-thumb {
-        width: 11px;
-        height: 11px;
-        border: 2px solid var(--surface);
-        border-radius: 50%;
-        background: var(--accent);
-      }
+    }
+    &::-moz-range-track {
+      height: 4px;
+      background: transparent;
+    }
+    &::-webkit-slider-thumb {
+      width: 16px;
+      height: 16px;
+      margin-top: -6px;
+      appearance: none;
+      border: 2px solid var(--color-surface);
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+    &::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--color-surface);
+      border-radius: 50%;
+      background: var(--color-primary);
     }
   }
   &__segments {
     position: absolute;
-    top: 11px;
+    top: 20px;
     display: flex;
     width: 100%;
     height: 4px;
-    overflow: hidden;
-    > span {
-      flex: 1;
-      min-width: 0;
-      &.is-day {
-        background: var(--timeline-day);
-      }
-      &.is-night {
-        background: var(--timeline-night);
-      }
+  }
+  &__segments > span {
+    flex: 1;
+    min-width: 0;
+  }
+  &__segments > .is-day {
+    background: var(--timeline-day);
+  }
+  &__segments > .is-night {
+    background: var(--timeline-night);
+  }
+  &__events {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  &__events > button {
+    --event-color: var(--timeline-sunset);
+    --event-surface: var(--timeline-sunset-soft);
+    position: absolute;
+    z-index: 2;
+    top: -40px;
+    @include flex-center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    transform: translateX(-50%);
+    border: 1px solid var(--event-color);
+    color: var(--event-color);
+    background: var(--event-surface);
+    pointer-events: auto;
+    &.is-sunrise {
+      --event-color: var(--timeline-sunrise);
+      --event-surface: var(--timeline-sunrise-soft);
+    }
+    &:hover {
+      outline: 1px solid var(--event-color);
     }
   }
 }
 .route-summary {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding-top: 9px;
-  border-top: 1px solid var(--border);
-  > div > span {
-    display: block;
-    color: var(--text-secondary);
-    font-family: $font-mono;
-    font-size: 12px;
-    letter-spacing: 1.3px;
-  }
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
   b {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin-top: 3px;
-    color: var(--text-heading);
-    font-size: 32px;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: 0.5px;
-    > small {
-      color: var(--text-secondary);
-      font-family: $font-sans;
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0;
-    }
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-size: 1.75rem;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-ui);
+  }
+  small,
+  p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
   }
   p {
-    margin-top: 4px;
-    color: var(--text-secondary);
-    font-size: 12px;
+    margin-top: var(--space-1);
   }
   &__arrival {
     text-align: right;
-    > b {
-      justify-content: flex-end;
-    }
+  }
+  &__arrival b {
+    justify-content: flex-end;
   }
   &__middle {
-    padding: 0 10px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
     text-align: center;
-    > span:first-child {
-      color: var(--text-secondary);
-      font-family: $font-sans;
-      font-size: 12px;
-      letter-spacing: 0;
-    }
-    > span:last-child {
-      font-size: 12px;
-      letter-spacing: 0.5px;
-    }
-    > div {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 7px 0;
-      color: var(--accent);
-      > i {
-        flex: 1;
-        border-top: 1px dashed var(--divider);
-      }
-      > svg {
-        transform: rotate(45deg);
-      }
-    }
+  }
+  &__middle > div {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block: var(--space-2);
+    color: var(--color-primary);
+  }
+  &__middle i {
+    flex: 1;
+    border-top: 1px dashed var(--color-divider);
+  }
+  &__middle svg {
+    transform: rotate(45deg);
   }
 }
 .toast-message {
@@ -731,180 +736,69 @@
   bottom: 24px;
   display: flex;
   align-items: center;
-  gap: 9px;
   max-width: calc(100% - 32px);
-  padding: 13px 18px;
+  gap: var(--space-3);
+  padding: 12px 16px;
   transform: translateX(-50%);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-control);
-  color: var(--surface);
-  background: var(--accent);
-  font-size: 12px;
-  line-height: 1.7;
-  > svg {
-    color: var(--accent-soft);
-  }
+  color: var(--color-text-inverse);
+  background: var(--color-surface-inverse);
+  font-size: var(--font-size-xs);
 }
 .toast-enter-active,
 .toast-leave-active {
-  transition:
-    opacity 0.18s,
-    bottom 0.18s;
+  transition: opacity var(--dur-fast) ease;
 }
 .toast-enter-from,
 .toast-leave-to {
   opacity: 0;
-  bottom: 15px;
 }
 
-@media (max-width: 1150px) and (min-width: 961px) {
-  .header {
-    padding-inline: 22px;
+// Desktop uses document scrolling instead of hiding content on short viewports.
+@media (min-width: 961px) {
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
   }
-  .dashboard {
-    padding: 20px 22px;
+  .flight-page {
+    min-height: 100dvh;
   }
   .workspace {
-    grid-template-columns: 380px minmax(0, 1fr);
-    gap: 14px;
-  }
-  .flight-form {
-    padding-inline: 17px;
-  }
-  .seat-card {
-    width: 258px;
-    top: 14px;
-    right: 14px;
-    padding-inline: 15px;
-    h2 {
-      font-size: 28px;
-    }
-    &--either h2 {
-      font-size: 24px;
-    }
-  }
-  .seat-card__stats > div > span {
-    font-size: 12px;
-    gap: 2px;
-  }
-  .field__control {
-    padding-inline: 6px;
-    > input {
-      font-size: 12px;
-    }
-  }
-  .route-summary b {
-    font-size: 25px;
-    > small {
-      font-size: 12px;
-    }
+    min-height: 660px;
   }
 }
-@media (max-height: 1000px) and (min-width: 961px) {
-  .header {
-    height: 60px;
-  }
-  .dashboard {
-    padding-top: 18px;
-  }
-  .seat-card {
-    top: 12px;
-    right: 12px;
-    padding-top: 12px;
-    h2 {
-      font-size: 28px;
-    }
-    &--either h2 {
-      font-size: 25px;
-    }
-    &__stats {
-      padding-block: 12px;
-    }
-    &__actions {
-      padding-block: 9px;
-    }
-  }
-  .seat-diagram {
-    height: 87px;
-    &__plane {
-      width: 62px;
-      height: 62px;
-    }
-    &__sun {
-      top: 31px;
-      width: 21px;
-    }
-  }
-  .flight-timeline {
-    padding-block: 12px 10px;
-  }
-}
-@media (max-height: 820px) and (min-width: 961px) {
-  .seat-diagram {
-    display: none;
-  }
-  .seat-card__stats {
-    margin-top: 15px;
-  }
-  .route-summary p {
-    display: none;
-  }
-  .flight-timeline {
-    padding-block: 10px;
-  }
-}
+// This boundary matches the existing mobile sheet and map behavior.
 @media (max-width: 960px) {
-  .header {
-    height: 62px;
-    padding: env(safe-area-inset-top, 0px) 20px 0;
-    &__nav > button {
-      padding: 0;
-      border: 0;
-      font-size: 12px;
-      gap: 8px;
-    }
-  }
-  .wordmark {
-    font-size: 25px;
-    &__icon {
-      width: 24px;
-      margin-right: 8px;
-      > svg {
-        width: 25px;
-        height: 25px;
-      }
-    }
+  :root {
+    --sheet-peek-height: 116px;
   }
   .dashboard {
     padding: 0;
-    &__intro {
-      padding: 16px 20px;
-      margin: 0;
-      h1 {
-        font-size: 1.25rem;
-      }
-      p {
-        font-size: var(--font-size-meta);
-      }
-    }
+  }
+  .dashboard__intro {
+    padding: 16px 5%;
+    margin: 0;
+  }
+  .dashboard__intro h1 {
+    font-size: clamp(1.75rem, 5vw, 2.625rem);
   }
   .workspace {
-    display: block;
     position: relative;
+    display: block;
   }
   .sheet-backdrop {
-    display: block;
     position: fixed;
     inset: 0;
     z-index: 900;
+    display: block;
     width: 100%;
     height: 100%;
     padding: 0;
-    background: #191f2866;
+    background: var(--color-overlay);
   }
   .flight-panel {
     --sheet-height: min(88dvh, var(--sheet-max-height));
-    --sheet-max-height: calc(var(--app-height, 100dvh) - 76px);
+    --sheet-max-height: calc(var(--app-height, 100dvh) - 32px);
     position: fixed;
     z-index: 1000;
     inset: auto 0 0;
@@ -914,12 +808,10 @@
       var(--sheet-max-height)
     );
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    border: 1px solid var(--border);
     border-bottom: 0;
-    border-radius: var(--radius-card) var(--radius-card) 0 0;
-    background: var(--surface);
-    box-shadow: 0 -5px 22px #191f281a;
-    transition: height 0.24s cubic-bezier(0.2, 0.7, 0.3, 1);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: var(--shadow-overlay);
+    transition: height var(--dur-fast) ease;
     &--open:not(.is-dragging) {
       height: auto;
       max-height: var(--sheet-max-height);
@@ -930,83 +822,69 @@
     &--expanded {
       --sheet-height: var(--sheet-max-height);
     }
+    &.is-dragging,
     &:has(input:focus) {
-      transition: none;
-    }
-    &.is-dragging {
       transition: none;
     }
     &__handle {
       @include flex-center;
-      width: 100%;
-      min-height: 23px;
       flex-shrink: 0;
-      padding: 8px;
-      border-radius: 13px 13px 0 0;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-3);
       background: transparent;
       touch-action: none;
       cursor: ns-resize;
-      > span {
-        width: 34px;
-        height: 3px;
-        border-radius: var(--radius-control);
-        background: var(--divider);
-      }
-      &:focus-visible {
-        outline-offset: -4px;
-      }
+    }
+    &__handle > span {
+      width: 34px;
+      height: 3px;
+      background: var(--color-divider);
+    }
+    &__handle:focus-visible {
+      outline-offset: -4px;
     }
     &__summary {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
-      gap: 12px;
+      min-height: 72px;
       width: 100%;
-      min-height: 68px;
-      padding: 0 22px 15px;
-      text-align: left;
+      gap: var(--space-3);
+      padding: 0 20px 12px;
       background: transparent;
-      > div {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        min-width: 0;
-        > strong {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          font-size: 22px;
-          font-weight: 600;
-          letter-spacing: -0.6px;
-          > svg {
-            color: var(--accent);
-          }
-        }
-        > span {
-          color: var(--text-secondary);
-          font-size: 12px;
-        }
-      }
+      text-align: left;
+    }
+    &__summary > div {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: var(--space-1);
+    }
+    &__summary strong {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--font-size-title-1);
+      font-weight: 500;
+    }
+    &__summary > div > span {
+      color: var(--color-text-muted);
+      font-size: var(--font-size-xs);
     }
     &__summary-action {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      color: var(--accent);
-      font-size: 12px;
+      gap: var(--space-1);
+      color: var(--color-primary);
+      font-size: var(--font-size-xs);
     }
     &__body {
-      flex: 1;
-      min-height: 0;
-      padding-bottom: 8px;
-      border-top: 1px solid var(--border);
-      overflow-x: hidden;
+      border-top: 1px solid var(--color-border);
     }
     &__footer {
-      padding: 15px 22px;
-      background: var(--surface);
+      padding: 12px 20px;
     }
     &--collapsed .flight-panel__body,
     &--collapsed .flight-panel__footer {
@@ -1014,65 +892,17 @@
     }
   }
   .flight-form {
-    padding: 20px 22px 12px;
-    h2 {
-      display: none;
-    }
-    &__airports {
-      margin-top: 0;
-    }
-
-    &__rule {
-      margin: 21px 0 19px;
-    }
-    &__dates {
-      grid-template-columns: 1.2fr 1fr;
-      gap: 13px;
-    }
-    &__duration {
-      margin-top: 19px;
-    }
-    &__submit {
-      margin-top: 0;
-      min-height: 48px;
-    }
+    padding: 16px 20px;
   }
-  .airport-field__control {
-    min-height: 68px;
-    padding: 13px 11px;
-    gap: 6px;
-    > svg:first-child {
-      display: none;
-    }
-    > svg:last-child {
-      width: 11px;
-    }
+  .flight-form h2,
+  .flight-form > .flight-form__hint:first-of-type {
+    display: none;
   }
-  .airport-field__value {
-    > input {
-      font-size: 28px;
-      &::placeholder {
-        font-size: 12px;
-      }
-    }
-    > span {
-      font-size: 12px;
-    }
+  .flight-form__airports {
+    margin-top: 0;
   }
-  .field__control {
-    padding-inline: 12px;
-    height: 47px;
-    > input {
-      font-size: 16px;
-    }
-  }
-  .duration-input {
-    height: 47px;
-    > input {
-      flex: 1;
-      max-width: 60px;
-      font-size: 17px;
-    }
+  .flight-form__rule {
+    margin-block: var(--space-6);
   }
   .flight-view {
     height: 100%;
@@ -1083,770 +913,96 @@
   .flight-view__map-area {
     min-height: 0;
   }
-  .seat-card {
-    top: 16px;
-    left: 16px;
-    right: 16px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 80px;
-    column-gap: 9px;
-    width: min(420px, calc(100% - 32px));
-    left: auto;
-    padding: 13px 16px 0;
-    &__recommendation {
-      min-width: 0;
-      padding-bottom: 14px;
-    }
-    h2 {
-      margin-top: 6px;
-      font-size: 28px;
-      gap: 5px;
-      > svg {
-        width: 26px;
-        height: 26px;
-      }
-    }
-    &--either h2 {
-      font-size: 20px;
-      letter-spacing: var(--tracking-heading);
-      > svg {
-        width: 20px;
-      }
-    }
-    &__stats {
-      grid-column: 1 / -1;
-      padding: 12px 0;
-      > div {
-        gap: 5px;
-        > span {
-          font-size: 12px;
-        }
-        > b {
-          font-size: 24px;
-        }
-      }
-    }
-    &__actions {
-      grid-column: 1 / -1;
-      padding: 10px 0;
-      > button {
-        min-height: 44px;
-        font-size: 12px;
-      }
-    }
-  }
-  .seat-diagram {
-    align-self: center;
-    width: 80px;
-    height: 95px;
-    padding-top: 11px;
-    gap: 0;
-    &__plane {
-      width: 44px;
-      height: 61px;
-    }
-    &__side {
-      width: 18px;
-      grid-template-columns: 5px 5px;
-      gap: 3px;
-      > span {
-        width: 5px;
-        height: 7px;
-      }
-      > b {
-        left: -13px;
-        width: 41px;
-        font-size: 12px;
-      }
-    }
-    &__sun {
-      width: 18px;
-      height: 18px;
-      top: 13px;
-      &--right {
-        right: -3px;
-      }
-      &--left {
-        left: -3px;
-      }
-    }
-  }
   .flight-view__live {
     left: 16px;
-    bottom: 17px;
+    bottom: 16px;
     max-width: calc(100% - 180px);
-    padding: 8px 9px;
-    gap: 6px;
-    font-size: 12px;
-    > .mono {
-      font-size: 12px;
-      padding-left: 6px;
-    }
+  }
+  .flight-view__live > .mono {
+    display: none;
+  }
+  .seat-card {
+    top: 16px;
+    right: 16px;
+    width: min(420px, calc(100% - 32px));
+    padding: 16px 16px 0;
+  }
+  .seat-card h2 {
+    font-size: var(--font-size-display-6);
+  }
+  .seat-card__recommendation {
+    padding-bottom: var(--space-6);
+  }
+  .seat-card__stats {
+    padding-block: 12px;
+  }
+  .seat-card__actions {
+    padding-block: 12px;
+  }
+  .seat-diagram {
+    display: none;
   }
   .flight-timeline {
-    padding: 12px 18px 10px;
-    &__elapsed {
-      font-size: 12px;
-    }
-    &__player {
-      padding: 5px 0 8px;
-    }
-    &__play {
-      width: 34px;
-      height: 32px;
-    }
+    padding: 8px 16px;
   }
   .route-summary {
     display: none;
-    padding-top: 9px;
-    b {
-      font-size: 25px;
-      gap: 6px;
-      > small {
-        font-size: 12px;
-      }
-    }
-    p {
-      margin-top: 3px;
-      font-size: 12px;
-    }
-    > div > span {
-      font-size: 12px;
-    }
-    &__middle {
-      padding-inline: 7px;
-      > div {
-        margin-block: 5px;
-      }
-      > span:first-child {
-        font-size: 12px;
-      }
-      > span:last-child {
-        font-size: 12px;
-      }
-    }
   }
   .toast-message {
     bottom: calc(var(--sheet-peek-height) + env(safe-area-inset-bottom, 0px) + 12px);
-    width: max-content;
-    padding: 11px 13px;
-    font-size: 12px;
   }
 }
-@media (max-width: 960px) and (max-height: 740px) {
-  .seat-card {
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    padding-top: 10px;
-    &__recommendation {
-      padding-bottom: 10px;
-    }
-    &__stats {
-      padding-block: 10px;
-    }
-    &__actions {
-      padding-block: 8px;
-      > button {
-        min-height: 32px;
-      }
-    }
+@media (max-width: 900px) {
+  .header {
+    flex-wrap: wrap;
+    padding-block: 12px;
   }
-  .seat-diagram {
-    height: 68px;
-    &__plane {
-      height: 50px;
-    }
-  }
-  .flight-timeline {
-    padding-top: 9px;
-  }
-  .route-summary p {
-    display: none;
+  .header__nav {
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: var(--space-3);
   }
 }
-@media (max-width: 365px) {
-  .flight-panel__summary {
-    padding-inline: 17px;
-    > div > strong {
-      font-size: 20px;
-    }
+@media (max-width: 640px) {
+  .header {
+    padding-inline: clamp(24px, 6vw, 32px);
+    gap: var(--space-3);
   }
-  .flight-form {
-    padding-inline: 17px;
+  .flight-form__dates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .airport-field__value > input {
-    font-size: 24px;
-  }
-  .field-label > span {
-    font-size: 12px;
-  }
-  .seat-card h2 {
-    font-size: 25px;
-  }
-  .seat-card--either h2 {
-    font-size: 18px;
-  }
-  .seat-card__stats > div > span {
-    gap: 2px;
-    font-size: 12px;
-  }
-  .route-summary b {
-    font-size: 22px;
-    > small {
-      font-size: 12px;
-    }
+  .field__control {
+    padding-inline: var(--space-3);
   }
 }
-
-@media (max-height: 650px) and (min-width: 961px) {
+@media (max-width: 960px) and (max-height: 650px) {
+  .dashboard__intro p,
   .seat-card__stats {
-    margin-top: 10px;
-    padding-block: 9px;
-  }
-  .seat-card__actions {
-    padding-block: 8px;
-  }
-}
-@media (max-width: 960px) and (max-height: 650px) {
-  :root {
-    --sheet-peek-height: 84px;
-  }
-  .header {
-    height: 50px;
-  }
-  .wordmark {
-    font-size: 22px;
-  }
-  .flight-panel {
-    --sheet-height: var(--sheet-max-height);
-    --sheet-max-height: calc(var(--app-height, 100dvh) - 56px);
-    &--collapsed {
-      --sheet-height: var(--sheet-peek-height);
-    }
-    &--expanded {
-      --sheet-height: var(--sheet-max-height);
-    }
-    &__handle {
-      min-height: 20px;
-      padding-block: 6px;
-    }
-    &__summary {
-      min-height: 57px;
-      padding-bottom: 9px;
-      > div {
-        gap: 3px;
-        > strong {
-          font-size: 19px;
-        }
-        > span {
-          font-size: 12px;
-        }
-      }
-    }
-    &__footer {
-      padding-block: 10px;
-    }
-  }
-  .seat-card {
-    width: 290px;
-    padding: 10px 12px;
-    grid-template-columns: minmax(0, 1fr) 34px;
-    &__stats,
-    .seat-diagram {
-      display: none;
-    }
-    &__recommendation {
-      padding-bottom: 0;
-    }
-    h2 {
-      margin-top: 6px;
-      font-size: 25px;
-    }
-    &--either h2 {
-      font-size: 20px;
-    }
-    &__actions {
-      grid-column: 2;
-      grid-row: 1 / 3;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 0;
-      border: 0;
-      > button {
-        width: 30px;
-        min-height: 28px;
-        padding: 0;
-        font-size: 0;
-        gap: 0;
-      }
-    }
-  }
-  .flight-timeline {
-    padding-block: 7px;
-    &__player {
-      padding-block: 2px 4px;
-    }
-  }
-  .route-summary {
-    padding-top: 5px;
-    b {
-      font-size: 22px;
-    }
-    &__middle > div {
-      margin-block: 3px;
-    }
-  }
-  .flight-map__compass {
     display: none;
   }
-  .flight-view__live {
-    bottom: 12px;
-  }
-}
-
-@media (max-width: 960px) and (min-height: 651px) and (max-height: 740px) {
-  .seat-card {
-    grid-template-columns: minmax(0, 1fr);
-    .seat-diagram {
-      display: none;
-    }
-    h2 {
-      margin-top: 0;
-      font-size: 26px;
-    }
-    &--either h2 {
-      font-size: 24px;
-    }
-  }
-}
-
-.seat-card__events {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-  > button {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 30px;
-    padding: 5px 7px;
-    border: 1px solid #ead1b5;
-    border-radius: var(--radius-control);
-    background: var(--sun-soft);
-    color: var(--sun);
-    font-size: 12px;
-    > time {
-      font-size: 12px;
-    }
-    &:hover {
-      background: #fbe6cd;
-      border-color: var(--sun);
-    }
-  }
-}
-.flight-timeline__player--events {
-  padding-top: 27px;
-}
-.flight-timeline__events {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  > button {
-    --event-color: var(--timeline-sunset);
-    --event-surface: var(--timeline-sunset-soft);
-    --event-hover: var(--timeline-sunset-hover);
-    position: absolute;
-    z-index: 2;
-    top: -18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    transform: translateX(-50%);
-    border: 1px solid var(--event-color);
-    border-radius: var(--radius-control);
-    background: var(--event-surface);
-    color: var(--event-color);
-    pointer-events: auto;
-    &::after {
-      content: '';
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      height: 5px;
-      border-left: 1px solid var(--event-color);
-    }
-    &:hover {
-      background: var(--event-hover);
-    }
-    &.is-sunrise {
-      --event-color: var(--timeline-sunrise);
-      --event-surface: var(--timeline-sunrise-soft);
-      --event-hover: var(--timeline-sunrise-hover);
-    }
-    &:focus-visible {
-      outline-color: var(--accent);
-    }
-  }
-}
-
-.header__nav {
-  gap: 8px;
-  > button {
-    min-width: 44px;
-    justify-content: center;
-  }
-}
-.flight-form__dates {
-  align-items: end;
-}
-.flight-form__preference {
-  margin-top: 20px;
-}
-.field__control > select {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  outline: 0;
-  color: var(--text);
-  background: transparent;
-  font: inherit;
-  font-size: 13px;
-}
-.airport-field__control:has(input[aria-invalid='true']) {
-  border-color: #a65c36;
-}
-.form-error > button {
-  padding: 5px;
-  color: inherit;
-  background: transparent;
-  text-decoration: underline;
-}
-.seat-card--notice {
   .seat-card__recommendation {
-    grid-column: 1 / -1;
-    padding-bottom: 15px;
+    padding-bottom: var(--space-3);
   }
-  h2 {
-    font-size: 23px;
-    letter-spacing: -0.5px;
+  .flight-form__duration,
+  .flight-form__preference {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
   }
-}
-.flight-view__loading {
-  position: absolute;
-  inset: 0;
-  z-index: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  background: var(--accent);
-  font-size: 13px;
-}
-#app[data-flight-pending] {
-  .seat-card,
-  .flight-timeline,
-  .flight-view__live {
-    visibility: hidden;
+  .flight-form__duration > .field-label,
+  .flight-form__preference > .field-label {
+    margin: 0;
   }
-}
-.seat-card__actions > button {
-  min-height: 44px;
-}
-.flight-map button:focus-visible,
-.flight-timeline button:focus-visible {
-  outline-color: var(--accent);
-}
-@media (max-width: 960px) {
-  .header {
-    padding-inline: 16px;
+  #duration-hint,
+  #departure-zone {
+    display: none;
   }
-  .seat-card__actions > button {
-    min-height: 44px;
-  }
-}
-@media (max-width: 365px) {
-  .wordmark {
-    font-size: 20px;
-    &__icon {
-      width: 20px;
-      margin-right: 5px;
-      > svg {
-        width: 21px;
-        height: 21px;
-      }
-    }
-  }
-}
-
-// The reference uses compact labels, generous sections and an editorial sans-serif.
-.airport-field__value > input,
-.route-summary b,
-.seat-card__stats > div > b {
-  font-family: $font-sans;
-  font-variant-numeric: tabular-nums;
-  font-weight: 650;
-  letter-spacing: var(--tracking-heading);
-}
-.airport-field__value > span,
-.airport-field__options > li > span > small,
-.seat-card__stats > div > span {
-  font-size: var(--font-size-meta);
-}
-.seat-card__stats > div > span {
-  min-height: 2.6em;
-  align-items: center;
-  justify-content: center;
-}
-.seat-card__actions > button,
-.field__control > select,
-.duration-input > span {
-  font-size: var(--font-size-ui);
-}
-@media (max-width: 960px) and (max-height: 650px) {
-  .dashboard__intro {
-    padding-block: 10px;
-    p {
-      display: none;
-    }
-  }
-}
-
-.airport-field__control:has(input[aria-invalid='true']),
-.field__control:has([aria-invalid='true']),
-.duration-input:has([aria-invalid='true']) {
-  border-color: var(--signal);
-}
-
-@media (max-width: 960px) {
 }
 @media (prefers-contrast: more) {
   .field__control,
   .airport-field__control,
   .duration-input {
-    border-color: var(--text-secondary);
-  }
-}
-
-.flight-form__hint {
-  margin-top: 8px;
-  color: var(--text-secondary);
-  font-size: var(--font-size-meta);
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-.seat-card__notice {
-  margin-bottom: 8px;
-  color: var(--sun);
-  font-size: var(--font-size-meta);
-  line-height: 1.6;
-}
-.flight-view__live > span:first-of-type {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-@media (max-height: 820px) and (min-width: 961px) {
-  .dashboard__intro {
-    h1 {
-      font-size: 1.75rem;
-    }
-  }
-  .flight-form {
-    padding: 20px;
-    h2 {
-      font-size: 1.5rem;
-    }
-  }
-}
-@media (max-width: 960px) {
-  .flight-form > .flight-form__hint:first-of-type {
-    margin: 0 0 16px;
-  }
-}
-@media (max-width: 365px) {
-  .flight-view__live > .mono {
-    display: none;
-  }
-}
-@media (max-width: 960px) and (max-height: 650px) {
-  .seat-card__actions > button {
-    min-height: 32px;
-    font-size: 0;
-  }
-}
-
-.seat-card:has(.seat-card__notice) .seat-card__stats {
-  display: none;
-}
-
-.language-switch {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  color: var(--text-secondary);
-  font-size: var(--font-size-ui);
-  > button {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0;
-    color: inherit;
-    background: transparent;
-    font-weight: 400;
-    &[aria-pressed='true'] {
-      color: var(--text-heading);
-      font-weight: 760;
-    }
-    &:hover {
-      color: var(--accent);
-    }
-  }
-}
-
-.flight-form__airports .airport-field {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.flight-form__airports .airport-field__control {
-  position: relative;
-  flex: 1;
-  min-height: 90px;
-  padding: 10px;
-  gap: 4px;
-  > svg:first-child {
-    display: none;
-  }
-  > svg:last-child {
-    position: absolute;
-    top: 16px;
-    right: 10px;
-  }
-}
-.flight-form__airports .airport-field__value > input {
-  padding-right: 20px;
-  font-size: 24px;
-  line-height: 1.1;
-}
-.flight-form__airports .airport-field__description {
-  overflow: visible;
-  margin-top: 4px;
-  line-height: 1.4;
-  white-space: normal;
-  text-overflow: clip;
-  overflow-wrap: anywhere;
-  > span {
-    display: block;
-  }
-  &.is-searching {
-    visibility: hidden;
-  }
-}
-@media (max-height: 820px) and (min-width: 961px) {
-  .dashboard__intro {
-    margin-bottom: 18px;
-    p {
-      display: none;
-    }
-  }
-  .flight-form {
-    padding: 16px;
-    h2 {
-      font-size: 22px;
-    }
-    &__rule {
-      margin-block: 12px;
-    }
-    &__duration,
-    &__preference {
-      display: grid;
-      grid-template-columns: 68px minmax(0, 1fr);
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      > .field-label {
-        margin: 0;
-      }
-    }
-    > .flight-form__hint:first-of-type {
-      display: none;
-    }
-  }
-  .flight-panel__footer {
-    padding: 12px 18px;
-  }
-}
-
-@media (max-width: 960px) {
-  .flight-panel--open .flight-panel__summary,
-  .flight-panel--expanded .flight-panel__summary {
-    min-height: 54px;
-    padding-bottom: 12px;
-  }
-  .flight-panel__footer {
-    padding-block: 12px;
-  }
-  .flight-form {
-    padding: 16px 20px 12px;
-    > .flight-form__hint:first-of-type {
-      display: none;
-    }
-    &__rule {
-      margin-block: 14px;
-    }
-    &__duration,
-    &__preference {
-      display: grid;
-      grid-template-columns: 68px minmax(0, 1fr);
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      > .field-label {
-        margin: 0;
-      }
-    }
-  }
-}
-@media (max-width: 960px) and (max-height: 650px) {
-  .flight-panel--open .flight-panel__summary,
-  .flight-panel--expanded .flight-panel__summary {
-    min-height: 48px;
-    padding-bottom: 8px;
-  }
-  .flight-panel__body {
-    padding-bottom: 0;
-  }
-  .flight-panel__footer {
-    padding-block: 8px;
-  }
-  .flight-form {
-    padding: 8px 16px;
-    &__rule {
-      margin-block: 6px;
-    }
-    &__dates {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      > .field {
-        min-width: 0;
-      }
-      .field-label {
-        font-size: 12px;
-      }
-      .field__control {
-        padding-inline: 8px;
-      }
-    }
-    #departure-zone,
-    #duration-hint {
-      display: none;
-    }
+    border-color: var(--color-text-muted);
   }
 }

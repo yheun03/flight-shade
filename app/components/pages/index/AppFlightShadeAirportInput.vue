@@ -123,6 +123,7 @@ onUnmounted(() => {
 })
 function onInput(event: Event) {
   pendingConfirm = false
+  open.value = true
   query.value = (event.target as HTMLInputElement).value
   emit('search')
   invalidDraft.value = false

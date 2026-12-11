@@ -35,7 +35,8 @@
     "test": "npm run test:unit",
     "test:unit": "node --test tests/unit/*.test.ts",
     "test:e2e": "playwright test",
-    "deploy": "npm run build:pages && gh-pages -d .output/public --nojekyll"
+    "deploy": "npm run build:pages && gh-pages -d .output/public --nojekyll",
+    "preview:pages": "NUXT_APP_BASE_URL=/flight-shade/ node scripts/preview-static.ts"
   },
   "dependencies": {
     "@fontsource-variable/pretendard": "5.2.2",

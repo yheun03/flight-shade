@@ -1,16 +1,23 @@
 @use '../abstract' as *;
 
+html {
+  font-size: 100%;
+}
+
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
   min-width: 320px;
-  overflow: hidden;
-  background: var(--page);
-  color: var(--text);
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
   font-size: var(--font-size-body);
-  line-height: 1.5;
+  line-height: var(--line-height-body);
+  font-family: var(--font-body);
+  word-break: keep-all;
+  letter-spacing: var(--tracking-body);
 }
 button,
 input,
@@ -31,7 +38,7 @@ button {
 }
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 0.62;
 }
 a {
   color: inherit;
@@ -44,7 +51,7 @@ select,
 summary,
 [tabindex] {
   &:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--color-primary);
     outline-offset: 4px;
   }
 }
@@ -63,8 +70,8 @@ input {
   scroll-margin-block: 24px;
 }
 ::selection {
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
 }
 .mono {
   font-family: $font-mono;
@@ -91,8 +98,8 @@ input {
   left: 20px;
   padding: 12px 18px;
   border-radius: 0 0 3px 3px;
-  color: white;
-  background: var(--accent);
+  color: var(--button-on-primary);
+  background: var(--color-primary);
   &:focus {
     top: 0;
   }
@@ -101,35 +108,56 @@ input {
   @include flex-center;
   width: 44px;
   height: 44px;
-  border-radius: var(--radius-control);
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
   &:hover {
-    background: var(--border);
+    background: var(--color-border);
   }
 }
-.primary-button {
-  display: flex;
+.base-button {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 18px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-control);
-  background: var(--accent);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 650;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  gap: var(--space-3);
+  padding: 13px clamp(20px, 2.4vw, 28px);
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
   transition:
-    background 0.16s,
-    transform 0.16s;
-  &:hover {
-    background: var(--accent-hover);
+    color var(--dur-fast) ease,
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+  &--primary {
+    color: var(--button-on-primary);
+    background: var(--color-surface-inverse);
+    &:hover:not(:disabled) {
+      background: var(--color-action);
+    }
   }
-  &:active {
-    transform: translateY(1px);
+  &--ghost {
+    color: var(--color-text-strong);
+    background: transparent;
+    border-color: var(--color-control-border);
+    &:hover:not(:disabled) {
+      background: var(--color-surface);
+      border-color: var(--color-text-muted);
+    }
+  }
+  &[aria-pressed='true'] {
+    color: var(--color-surface);
+    background: var(--color-surface-inverse);
+    border-color: var(--color-surface-inverse);
+  }
+}
+@media (min-width: 1024px) and (max-height: 1080px), (min-width: 1920px) and (max-height: 1440px) {
+  .base-button {
+    padding-inline: clamp(18px, 2vw, 24px);
   }
 }
 .field-label {
@@ -137,12 +165,12 @@ input {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 9px;
-  font-size: 14px;
-  font-weight: 650;
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
   > span {
-    font-size: 12px;
-    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
     font-weight: 400;
   }
 }
@@ -168,4 +196,15 @@ input {
   .flight-timeline__track > input {
     appearance: auto;
   }
+}
+
+h1,
+h2 {
+  @include font('display-4');
+}
+h3 {
+  @include font('display-6');
+}
+.flight-page {
+  overflow-wrap: anywhere;
 }

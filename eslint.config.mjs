@@ -4,5 +4,13 @@ export default withNuxt({
   ignores: ['public/**', 'app/assets/data/**'],
   rules: {
     'vue/multi-word-component-names': 'off',
+    'vue/html-self-closing': [
+      'error',
+      {
+        html: { void: 'always', normal: 'any', component: 'always' },
+        svg: 'always',
+        math: 'always',
+      },
+    ],
   },
 })

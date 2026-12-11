@@ -3,6 +3,7 @@ import { h, render } from 'vue'
 import type { Airport, FlightResult, Language, SunSnapshot } from '~/types/flight'
 import { Focus, Minus, Plus, Navigation, Plane, Sun, Moon } from '@lucide/vue'
 import L from 'leaflet'
+import { useThemeStore } from '~/store/ui/theme'
 import 'leaflet/dist/leaflet.css'
 import '~/assets/scss/projects/flight-shade/_map.scss'
 import { routePoint } from '~/utils/geo.ts'
@@ -24,6 +25,7 @@ const city = (airport: Airport) =>
   props.language === 'en'
     ? airport.city || airport.name
     : airport.cityLabel || airport.city || airport.name
+const theme = useThemeStore()
 const container = ref<HTMLDivElement | null>(null)
 const tileError = ref(false)
 let map: L.Map | undefined
@@ -45,7 +47,7 @@ function fitRoute() {
         ? 65
         : Math.max(0, Math.min(props.topInset || 250, (container.value?.clientHeight || 0) - 115)),
     ],
-    paddingBottomRight: [wide ? (window.innerWidth <= 1150 ? 290 : 345) : 35, 65],
+    paddingBottomRight: [wide ? 380 : 35, 65],
     maxZoom: 7,
     animate: false,
   })
@@ -70,8 +72,9 @@ function drawRoute() {
     previous = longitude
     return [Math.max(-85, Math.min(85, point.lat)), longitude]
   })
+  const color = getComputedStyle(document.documentElement).getPropertyValue('--map-route').trim()
   L.polyline(path, {
-    color: '#2354d8',
+    color,
     weight: 2.5,
     opacity: 0.95,
     dashArray: '5 7',
@@ -83,13 +86,15 @@ function drawRoute() {
   ] as [number, Airport][]) {
     L.circleMarker(path[index]!, {
       radius: 5,
-      color: '#2354d8',
+      color,
       weight: 2,
-      fillColor: '#fff',
+      fillColor: getComputedStyle(document.documentElement)
+        .getPropertyValue('--color-surface')
+        .trim(),
       fillOpacity: 1,
     })
       .addTo(routeLayer)
-      .bindTooltip(`${airport.code} · ${city(airport)}`, {
+      .bindTooltip(`${airport.code} , ${city(airport)}`, {
         permanent: true,
         direction: index === 0 ? 'top' : 'bottom',
         className: 'map-airport-label',
@@ -134,7 +139,7 @@ function drawPosition() {
   })
   if (!sunlight) {
     sunlightLine = L.polyline([position, sunPosition], {
-      color: '#a65b13',
+      color: getComputedStyle(document.documentElement).getPropertyValue('--map-sun').trim(),
       weight: 1,
       dashArray: '3 6',
       opacity: 0.6,
@@ -184,6 +189,7 @@ onMounted(() => {
   drawRoute()
 })
 watch(() => `${props.flight.from.code}:${props.flight.to.code}`, drawRoute)
+watch(() => theme.resolved, drawRoute)
 watch(() => props.language, drawRoute)
 watch(() => props.mobile, fitRoute)
 watch(() => props.topInset, fitRoute)
