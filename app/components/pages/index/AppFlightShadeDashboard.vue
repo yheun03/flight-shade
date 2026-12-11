@@ -786,8 +786,10 @@ watch(language, () => {
               @submit.prevent="applyFlight({ closeSheet: isMobile, push: true, focusErrors: true })"
               @change="applyFlight()"
             >
-              <h2>{{ t('routeSettings') }}</h2>
-              <p class="flight-form__hint">{{ t('autoApplyHint') }}</p>
+              <div class="flight-form__header">
+                <h2>{{ t('routeSettings') }}</h2>
+                <p class="flight-form__hint">{{ t('autoApplyHint') }}</p>
+              </div>
               <div class="flight-form__airports">
                 <AppFlightShadeAirportInput
                   id="from-airport"
@@ -875,63 +877,68 @@ watch(language, () => {
               <p id="departure-zone" class="flight-form__hint">
                 {{ t('localTimeHint', { zone: departureZone }) }}
               </p>
-              <div class="field flight-form__duration">
-                <label for="duration-hours" class="field-label">{{ t('duration') }}</label>
-                <div class="duration-input">
-                  <Clock3 :size="16" /><input
-                    id="duration-hours"
-                    v-model="hours"
-                    type="number"
-                    min="0"
-                    max="24"
-                    required
-                    :aria-label="t('durationHours')"
-                    :aria-invalid="['invalidDuration', 'invalidMinutes'].includes(errorKey)"
-                    :aria-describedby="
-                      [
-                        'duration-hint',
-                        ['invalidDuration', 'invalidMinutes'].includes(errorKey) && 'flight-error',
-                      ]
-                        .filter(Boolean)
-                        .join(' ')
-                    "
-                  /><span>{{ t('hours') }}</span
-                  ><input
-                    id="duration-minutes"
-                    v-model="minutes"
-                    type="number"
-                    min="0"
-                    max="59"
-                    required
-                    :aria-label="t('durationMinutes')"
-                    :aria-invalid="['invalidDuration', 'invalidMinutes'].includes(errorKey)"
-                    :aria-describedby="
-                      [
-                        'duration-hint',
-                        ['invalidDuration', 'invalidMinutes'].includes(errorKey) && 'flight-error',
-                      ]
-                        .filter(Boolean)
-                        .join(' ')
-                    "
-                  /><span>{{ t('minutes') }}</span>
+              <div class="flight-form__options">
+                <div class="field flight-form__duration">
+                  <label for="duration-hours" class="field-label">{{ t('duration') }}</label>
+                  <div class="duration-input">
+                    <Clock3 :size="16" /><input
+                      id="duration-hours"
+                      v-model="hours"
+                      type="number"
+                      min="0"
+                      max="24"
+                      required
+                      :aria-label="t('durationHours')"
+                      :aria-invalid="['invalidDuration', 'invalidMinutes'].includes(errorKey)"
+                      :aria-describedby="
+                        [
+                          'duration-hint',
+                          ['invalidDuration', 'invalidMinutes'].includes(errorKey) &&
+                            'flight-error',
+                        ]
+                          .filter(Boolean)
+                          .join(' ')
+                      "
+                    /><span>{{ t('hours') }}</span
+                    ><input
+                      id="duration-minutes"
+                      v-model="minutes"
+                      type="number"
+                      min="0"
+                      max="59"
+                      required
+                      :aria-label="t('durationMinutes')"
+                      :aria-invalid="['invalidDuration', 'invalidMinutes'].includes(errorKey)"
+                      :aria-describedby="
+                        [
+                          'duration-hint',
+                          ['invalidDuration', 'invalidMinutes'].includes(errorKey) &&
+                            'flight-error',
+                        ]
+                          .filter(Boolean)
+                          .join(' ')
+                      "
+                    /><span>{{ t('minutes') }}</span>
+                  </div>
+                  <p id="duration-hint" class="flight-form__hint">{{ t('durationHint') }}</p>
                 </div>
-              </div>
-              <p id="duration-hint" class="flight-form__hint">{{ t('durationHint') }}</p>
-              <div class="field flight-form__preference">
-                <label for="seat-preference" class="field-label">{{ t('preference') }}</label>
-                <div class="field__control">
-                  <select
-                    id="seat-preference"
-                    v-model="preference"
-                    :aria-invalid="errorKey === 'invalidPreference'"
-                    :aria-describedby="
-                      errorKey === 'invalidPreference' ? 'flight-error' : undefined
-                    "
-                  >
-                    <option v-for="option in FLIGHT_PREFERENCES" :key="option" :value="option">
-                      {{ t(option) }}
-                    </option>
-                  </select>
+                <div class="field flight-form__preference">
+                  <label for="seat-preference" class="field-label">{{ t('preference') }}</label>
+                  <div class="field__control">
+                    <select
+                      id="seat-preference"
+                      v-model="preference"
+                      :aria-invalid="errorKey === 'invalidPreference'"
+                      :aria-describedby="
+                        errorKey === 'invalidPreference' ? 'flight-error' : undefined
+                      "
+                    >
+                      <option v-for="option in FLIGHT_PREFERENCES" :key="option" :value="option">
+                        {{ t(option) }}
+                      </option>
+                    </select>
+                    <ChevronDown class="field__select-arrow" :size="16" aria-hidden="true" />
+                  </div>
                 </div>
               </div>
               <p v-if="airportLoadError" class="form-error" role="status">
@@ -983,22 +990,24 @@ watch(language, () => {
                 <p v-if="error" class="seat-card__notice" role="status">
                   {{ t('previousResultHint') }}
                 </p>
-                <h2><component :is="recommendedIcon" :size="33" />{{ recommendedTitle }}</h2>
-                <div v-if="sunEvents.length" class="seat-card__events">
-                  <button
-                    v-for="event in sunEvents"
-                    :key="event.instant.getTime()"
-                    type="button"
-                    :class="`is-${event.type}`"
-                    :title="event.title"
-                    :aria-label="event.title"
-                    @click="seekSunEvent(event)"
-                  >
-                    <component :is="event.icon" :size="14" /><span>{{ event.label }}</span>
-                    <time class="mono" :datetime="event.instant.toISOString()">{{
-                      event.time
-                    }}</time>
-                  </button>
+                <div class="seat-card__heading">
+                  <h2><component :is="recommendedIcon" :size="24" />{{ recommendedTitle }}</h2>
+                  <div v-if="sunEvents.length" class="seat-card__events">
+                    <button
+                      v-for="event in sunEvents"
+                      :key="event.instant.getTime()"
+                      type="button"
+                      :class="`is-${event.type}`"
+                      :title="event.title"
+                      :aria-label="event.title"
+                      @click="seekSunEvent(event)"
+                    >
+                      <component :is="event.icon" :size="14" /><span>{{ event.label }}</span>
+                      <time class="mono" :datetime="event.instant.toISOString()">{{
+                        event.time
+                      }}</time>
+                    </button>
+                  </div>
                 </div>
               </div>
               <div

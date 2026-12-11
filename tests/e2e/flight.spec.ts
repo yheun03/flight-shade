@@ -53,6 +53,11 @@ for (const width of [360, 640, 768, 900, 1024, 1280, 1920]) {
       )
       await expectNoPageScroll(page)
       await expect(page.locator('.app-logo svg')).toBeVisible()
+      const logo = (await page.locator('.header .wordmark').boundingBox())!
+      const nav = (await page.locator('.header__nav').boundingBox())!
+      expect(nav.y).toBeLessThan(logo.y + logo.height)
+      expect(nav.y + nav.height).toBeGreaterThan(logo.y)
+      await expect(page.locator('#seat-preference')).toHaveCSS('text-overflow', 'ellipsis')
       await expect(page.locator('.flight-map__controls button').first()).toBeVisible()
       const share = page.locator('.seat-card__actions button').last()
       expect((await share.boundingBox())!.height).toBeGreaterThanOrEqual(44)
@@ -194,15 +199,18 @@ for (const [width, height] of [
   [1280, 600],
   [1280, 720],
   [1920, 900],
+  [668, 930],
+  [1920, 930],
   [1920, 1080],
 ] as const) {
   test(`${width}x${height}: one-page viewport in both languages`, async ({ page }) => {
     await page.setViewportSize({ width: width, height: height })
     for (const language of ['ko', 'en']) {
-      await openFlight(
-        page,
-        language === 'en' ? sharedFlight.replace('./?', './en/?') : sharedFlight,
-      )
+      const flightUrl =
+        height === 930
+          ? './?from=ICN&to=LAX&date=2026-12-11&time=17%3A49&duration=760'
+          : sharedFlight
+      await openFlight(page, language === 'en' ? flightUrl.replace('./?', './en/?') : flightUrl)
       await expectNoPageScroll(page)
       for (const selector of [
         '.header',
@@ -220,7 +228,36 @@ for (const [width, height] of [
       const map = (await page.locator('.flight-view__map-area').boundingBox())!
       const card = (await page.locator('.seat-card').boundingBox())!
       expect(map.height).toBeGreaterThan(0)
+      if (width > 960 && height > 650) {
+        await expect(page.locator('.seat-diagram')).toBeVisible()
+        await expect(page.locator('.seat-card__stats')).toBeVisible()
+      }
+      if (width > 960 && height === 930) {
+        const heading = (await page.locator('.seat-card h2').boundingBox())!
+        const events = (await page.locator('.seat-card__events').boundingBox())!
+        expect(events.y).toBeLessThan(heading.y + heading.height)
+        expect(events.y + events.height).toBeGreaterThan(heading.y)
+      }
       expect(card.y + card.height).toBeLessThanOrEqual(map.y + map.height)
+      if (width > 960) {
+        const inputs = await page
+          .locator(
+            '.flight-form__dates .field__control, .flight-form__options .duration-input, .flight-form__options .field__control',
+          )
+          .evaluateAll((controls) =>
+            controls.map((control) => {
+              const rect = control.getBoundingClientRect()
+              return { x: rect.x, width: rect.width, height: rect.height }
+            }),
+          )
+        expect(inputs).toHaveLength(4)
+        expect(inputs[0]!.x).toBe(inputs[2]!.x)
+        expect(inputs[1]!.x).toBe(inputs[3]!.x)
+        for (const input of inputs) {
+          expect(input.width).toBeCloseTo(inputs[0]!.width, 1)
+          expect(input.height).toBe(48)
+        }
+      }
       const controls = (await page.locator('.flight-map__controls').boundingBox())!
       expect(
         card.x < controls.x + controls.width &&
