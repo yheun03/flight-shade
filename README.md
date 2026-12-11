@@ -48,27 +48,30 @@
 
 ## 기술 구성
 
-Vue 3의 `script setup`, JavaScript와 SCSS로 작성한 Vite 프로젝트입니다. 지도는 Leaflet과 OpenStreetMap, 태양 계산은 SunCalc, 아이콘은 Lucide를 사용합니다. API 키나 별도 서버 없이 브라우저에서 계산합니다. 지도 타일과 웹 폰트는 인터넷 연결이 필요합니다.
+Nuxt 4.7.1, Vue 3, strict TypeScript와 SCSS로 작성한 프로젝트입니다. 지도는 Leaflet과 OpenStreetMap, 태양 계산은 SunCalc, 아이콘은 Lucide를 사용합니다. API 키나 별도 서버 없이 브라우저에서 계산합니다. 지도 타일은 인터넷 연결이 필요합니다. 글꼴은 자체 호스팅합니다.
 
 ### 로컬 실행
 
-Node.js 22.12 이상이 필요합니다.
+Node.js 26 이상이 필요하며 `.nvmrc`는 검증한 최신 안정 버전 26.15.0으로 고정합니다.
 
 ```sh
+nvm install
+nvm use
 npm ci
 npm run dev
 ```
 
 ```sh
 npm test
+npm run typecheck
+npm run lint
 npm run build
-npm run check:build
 npm run preview
 ```
 
 ### GitHub Pages 배포
 
-서비스 주소는 [yheun03.github.io/flight-shade](https://yheun03.github.io/flight-shade/)입니다. 저장소 경로는 Git `origin` 또는 GitHub Actions의 `GITHUB_REPOSITORY`에서 계산합니다.
+서비스 주소는 [yheun03.github.io/flight-shade](https://yheun03.github.io/flight-shade/)입니다. `build:pages`가 Nuxt의 baseURL과 공개 사이트 주소를 지정하고 `.output/public/`에 정적 파일을 생성합니다.
 
 1. 저장소의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 선택합니다.
 2. `main`에 push하면 **Deploy Flight Shade to GitHub Pages** 워크플로가 테스트, 빌드와 정적 HTML 검사를 실행한 뒤 배포합니다. 수동 실행도 지원합니다.
@@ -78,8 +81,9 @@ npm run preview
 ```sh
 npm run build:pages
 npm run check:build
-npm run preview:pages
-# http://localhost:4173/flight-shade/
+# 정적 출력: .output/public/
+# 개발 환경에서 배포 경로 확인
+NUXT_APP_BASE_URL=/flight-shade/ npm run dev
 ```
 
 `npm run deploy`는 `gh-pages` 브랜치에 직접 배포하는 대안입니다. 이 경우 Pages 소스를 **Deploy from a branch → gh-pages / (root)**로 설정하고 Git push 인증을 준비해야 합니다. Actions 배포와 직접 배포 중 한 방식을 선택하세요.
@@ -113,7 +117,7 @@ https://yheun03.github.io/flight-shade/?from=ICN&to=KIX&date=2026-12-03&time=14%
 
 ## 검색, 접근성과 성능
 
-한국어 `/`와 영어 `/en/`를 빌드 시 Vue SSR로 미리 렌더링합니다. 언어별 title, description, canonical, hreflang, Open Graph와 WebApplication JSON-LD를 제공하며 `sitemap.xml`, `robots.txt`, `llms.txt`를 생성합니다. 개별 항공편 URL의 canonical은 해당 언어의 기본 주소로 통합합니다.
+한국어 `/`와 영어 `/en/`를 Nuxt generate로 미리 렌더링합니다. 언어별 title, description, canonical, hreflang, Open Graph와 WebApplication JSON-LD를 제공하며 `sitemap.xml`, `robots.txt`, `llms.txt`를 생성합니다. 개별 항공편 URL의 canonical은 해당 언어의 기본 주소로 통합합니다.
 
 계산 방법과 한계는 헤더의 이용 안내에서 확인할 수 있습니다. `llms.txt`는 서비스 설명용 보조 문서이며 검색 노출이나 AI 인용을 보장하지 않습니다. 프로젝트 Pages의 `/flight-shade/robots.txt`는 도메인 루트의 `/robots.txt`와 다릅니다.
 
@@ -121,25 +125,25 @@ https://yheun03.github.io/flight-shade/?from=ICN&to=KIX&date=2026-12-03&time=14%
 
 주요 공항만 초기 번들에 포함하고 전체 공항 데이터는 검색하거나 공유 주소의 공항을 복원할 때 불러옵니다. 지도는 별도 청크로 로드하며, 입력 갱신을 150ms로 모으고 시간과 선호 변경만으로 경로를 다시 그리지 않습니다.
 
-`npm test`는 계산, 이벤트 선호, 시간대, URL, 언어, 메타데이터와 공항 데이터 로딩을 검사합니다. `npm run check:build`는 언어별 HTML, 배포 경로, 구조화 데이터, sitemap과 초기 JavaScript 250kB 예산을 검사합니다.
+`npm test`는 계산, 이벤트 선호, 시간대, URL, 언어, 메타데이터와 공항 데이터 로딩을 검사합니다. `npm run check:build`는 언어별 HTML, 배포 경로, 구조화 데이터, sitemap과 초기 JavaScript 300kB 예산을 검사합니다. Nuxt 라우터와 hydration 런타임을 포함하도록 기존 Vite의 250kB 예산을 300kB로 조정했으며, prefetch로 분리된 지도 청크는 초기 실행량에 포함하지 않습니다.
 
 ## 프로젝트 구조
 
 ```text
-App.vue, main.js                   앱과 스타일 진입점
-pages/index.vue                    입력, 좌석 추천, 타임라인, 공유
-layouts/AppLayout.vue             화면 외곽
-components/projects/flight-shade/   공항 입력, 지도, 항공기 아이콘
-assets/scss/                       abstract/base/layout/projects
-assets/data/                       공항 데이터와 한국어 표기
-composables/feature/useAirports.js  공항 목록, 검색용 가공과 지연 로딩
-utils/geo.js                       거리와 대권 경로
-utils/flight.js                    태양 계산, 시간대, 공유 URL
-utils/share-image.js               공유 카드 PNG 생성
-utils/metadata.js                  검색과 소셜 메타데이터
-i18n/                             한국어와 영어 문구
-scripts/                          빌드와 정적 결과 검사
-tests/                            계산과 배포 관련 테스트
+app/app.vue                       NuxtLayout과 NuxtPage
+app/pages/index.vue               입력, 좌석 추천, 타임라인, 공유
+app/layouts/default.vue           화면 외곽
+app/components/pages/index/       공항 입력, 클라이언트 지도, 항공기 아이콘
+app/composables/feature/          공항 목록과 지연 로딩
+app/assets/                      SCSS와 초기 공항 데이터
+app/types/                       공항, 비행 결과와 태양 위치 타입
+app/utils/                       계산, 시간대, PNG와 메타데이터
+app/i18n/                        한국어와 영어 문구
+public/data/                     전체 공항 정적 JSON
+server/routes/                   robots.txt와 sitemap.xml
+nuxt.config.ts                   Nuxt 설정과 정적 경로
+scripts/                         정적 빌드 결과 검사
+tests/unit/                      계산, 언어, 배포와 공항 로딩 검사
 ```
 
 ## 데이터와 참고

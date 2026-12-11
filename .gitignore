@@ -3,3 +3,9 @@ dist/
 .DS_Store
 .env*.local
 .openai/.local/
+
+.nuxt/
+.output/
+.data/
+playwright-report/
+test-results/

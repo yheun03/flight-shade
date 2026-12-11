@@ -1,0 +1,28 @@
+# Flight Shade
+
+> Choose a left or right airplane window seat for shade, sunshine, sunrise or sunset.
+
+## App
+
+
+## How it works
+- Enter IATA airport codes, the departure airport's local date and time, and flight duration.
+- Select shade, sun, sunrise or sunset. Results update automatically.
+- Without shared parameters, the initial departure fields use the current date and time on the device; entered values are interpreted in the departure airport time zone.
+- The timeline uses gold for daylight and navy for night, with blue sunrise and orange sunset markers.
+- Switch between Korean and English with the KR / EN header buttons.
+- Sunrise and sunset times use the departure airport's IANA time zone, including daylight saving time.
+- SunCalc solar positions are sampled along a great-circle route at an estimated altitude.
+- Sunrise and sunset seat recommendations use the sun's direction at that event. If there is no event, the app says so.
+- Weather, actual air traffic routing, aircraft attitude and window geometry are not included.
+- Shared query parameters: from, to, date, time, duration, preference.
+
+## Sharing
+- Copy a flight URL to restore airports, departure date and time, duration and seat preference.
+- Export a 1080px-wide PNG recommendation card in the browser. Images are not uploaded to a server.
+- Share the PNG through the device share sheet when file sharing is supported. Available targets depend on the device.
+
+## Sources
+- [SunCalc 1.9.0](https://github.com/mourner/suncalc/tree/v1.9.0)
+- [Airport coordinates and time zones](https://github.com/mwgg/Airports)
+- [Project](https://github.com/yheun03/flight-shade)
