@@ -13,6 +13,21 @@ async function openFlight(page: Page, url = sharedFlight) {
   await expect(page.locator('.flight-map__controls')).toBeVisible()
 }
 
+async function expectNoPageScroll(page: Page) {
+  await expect
+    .poll(() =>
+      page.evaluate(() => ({
+        horizontal:
+          Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth,
+        vertical:
+          Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) > innerHeight,
+        x: scrollX,
+        y: scrollY,
+      })),
+    )
+    .toEqual({ horizontal: false, vertical: false, x: 0, y: 0 })
+}
+
 test.beforeEach(async ({ page }) => {
   // Keep map interaction tests independent of the external tile service.
   await page.route('https://tile.openstreetmap.org/**', (route) =>
@@ -36,6 +51,7 @@ for (const width of [360, 640, 768, 900, 1024, 1280, 1920]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       )
+      await expectNoPageScroll(page)
       await expect(page.locator('.app-logo svg')).toBeVisible()
       await expect(page.locator('.flight-map__controls button').first()).toBeVisible()
       const share = page.locator('.seat-card__actions button').last()
@@ -171,3 +187,59 @@ test('short mobile sheet supports keyboard error recovery and returns focus', as
   await expect(page.locator('.flight-panel__summary')).toBeFocused()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
+
+for (const [width, height] of [
+  [360, 480],
+  [844, 390],
+  [1280, 600],
+  [1280, 720],
+  [1920, 900],
+  [1920, 1080],
+] as const) {
+  test(`${width}x${height}: one-page viewport in both languages`, async ({ page }) => {
+    await page.setViewportSize({ width: width, height: height })
+    for (const language of ['ko', 'en']) {
+      await openFlight(
+        page,
+        language === 'en' ? sharedFlight.replace('./?', './en/?') : sharedFlight,
+      )
+      await expectNoPageScroll(page)
+      for (const selector of [
+        '.header',
+        '.flight-view',
+        '.flight-timeline',
+        '.seat-card__actions button:last-child',
+        '.flight-map__controls',
+      ]) {
+        const bounds = (await page.locator(selector).boundingBox())!
+        expect(bounds.x, selector).toBeGreaterThanOrEqual(0)
+        expect(bounds.y, selector).toBeGreaterThanOrEqual(0)
+        expect(bounds.x + bounds.width, selector).toBeLessThanOrEqual(width)
+        expect(bounds.y + bounds.height, selector).toBeLessThanOrEqual(height)
+      }
+      const map = (await page.locator('.flight-view__map-area').boundingBox())!
+      const card = (await page.locator('.seat-card').boundingBox())!
+      expect(map.height).toBeGreaterThan(0)
+      expect(card.y + card.height).toBeLessThanOrEqual(map.y + map.height)
+      const controls = (await page.locator('.flight-map__controls').boundingBox())!
+      expect(
+        card.x < controls.x + controls.width &&
+          controls.x < card.x + card.width &&
+          card.y < controls.y + controls.height &&
+          controls.y < card.y + card.height,
+      ).toBe(false)
+      await page.mouse.move(width / 2, 10)
+      await page.mouse.wheel(0, 1200)
+      await page.evaluate(() => window.scrollTo(1000, 1000))
+      await expectNoPageScroll(page)
+      if (width <= 960) await page.locator('.flight-panel__summary').click()
+      const footer = (await page.locator('.flight-panel__footer').boundingBox())!
+      expect(footer.y + footer.height).toBeLessThanOrEqual(height)
+      await page.locator('.flight-panel__body').evaluate((panel) => {
+        panel.scrollTop = panel.scrollHeight
+      })
+      await expect(page.locator('.flight-form__submit')).toBeVisible()
+      await expectNoPageScroll(page)
+    }
+  })
+}

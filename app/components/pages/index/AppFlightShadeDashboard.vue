@@ -428,6 +428,7 @@ async function loadFromUrl() {
 }
 function changeLanguage(nextLanguage: Language) {
   if (language.value === nextLanguage) return
+  clearTimeout(applyTimer)
   const url = new URL(currentShareUrl())
   void router.push({
     path: nextLanguage === 'en' ? '/en/' : '/',
@@ -648,7 +649,7 @@ watch(
     if (ready) void loadFromUrl()
   },
 )
-watch([date, time, hours, minutes, preference], scheduleApply)
+watch([date, time, hours, minutes, preference], scheduleApply, { flush: 'sync' })
 watch([flight, language], () => {
   if (shareDialog.value?.open) openShare()
 })

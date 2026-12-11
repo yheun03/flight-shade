@@ -21,6 +21,8 @@ for (const language of ['ko', 'en'] as const) {
     `${language}: actual method description`,
   )
   assert.ok(!html.includes('<!--app-html-->'), `${language}: prerender completed`)
+  assert.match(html, /<\/html>\s*$/, `${language}: no text after the HTML document`)
+  assert.equal((html.match(/<\/html>/g) || []).length, 1, `${language}: one complete HTML document`)
   assert.ok(
     html.includes(`<title>${I18N_MESSAGES[language].pageTitle.replaceAll('&', '&amp;')}</title>`),
     `${language}: translated title`,

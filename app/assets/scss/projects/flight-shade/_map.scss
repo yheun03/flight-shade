@@ -151,3 +151,14 @@
     top: 225px;
   }
 }
+
+@media (max-height: 500px) {
+  .flight-map__controls {
+    left: 12px;
+    right: auto;
+    bottom: 8px;
+  }
+  .flight-map__compass {
+    display: none;
+  }
+}
